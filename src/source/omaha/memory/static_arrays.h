@@ -16,7 +16,6 @@ class c_flags_no_init
 public:
     t_storage get_unsafe() const;
     void set_unsafe(t_storage value);
-    t_storage todo;
     bool operator==(c_flags_no_init const & rsa) const;
     bool operator!=(c_flags_no_init const & rsa) const;
 

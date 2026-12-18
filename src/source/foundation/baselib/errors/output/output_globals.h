@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void output_debug(char const * format, ...);
+
 /* ---------- globals */
 
 /* ---------- public code */
