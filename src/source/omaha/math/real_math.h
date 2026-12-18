@@ -483,4 +483,17 @@ extern float magnitude3d(union vector3d const *);
 //    mangled_ppc("?negate_vector3d@@YAPATvector3d@@PBT1@PAT1@@Z");
 //};
 
+extern bool point_in_sphere(real_point3d const * point, real_point3d const * center, real radius);
+extern vector3d * fast_normalize3d(vector3d * v);
+extern plane3d * plane3d_from_point_and_normal(plane3d * plane, real_point3d const * point, vector3d const * normal);
+extern real fabs(real x);
+extern vector3d * scale_vector3d(vector3d const * v, real scale, vector3d * result);
+extern real point_to_line_distance_squared3d(real_point3d const * point, real_point3d const * line_point, vector3d const * line_direction, real * out_t);
+extern bool fast_vector_intersects_sphere(real_point3d const * origin, vector3d const * ray, real_point3d const * point, real radius);
+extern real arctangent(real y, real x);
+extern real cosine(real angle);
+extern bool point_in_cone3d(real_point3d const * point, real_point3d const * cone_origin, vector3d const * cone_axis, real cone_length, real cone_cos_angle);
+extern vector3d * vector_from_points3d(real_point3d const * a, real_point3d const * b, vector3d * result);
+extern real point_to_line_distance3d(real_point3d const * point, real_point3d const * line_point, vector3d const * line_direction);
+
 #endif // __REAL_MATH_H__

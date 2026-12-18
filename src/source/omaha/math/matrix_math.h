@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "omaha\math\real_math.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -13,6 +15,8 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+extern real_point3d * matrix4x3_transform_point(real_matrix4x3 const * m, real_point3d const * p, real_point3d * result);
 
 #endif // __MATRIX_MATH_H__
 
