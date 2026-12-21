@@ -10,6 +10,10 @@
 
 /* ---------- prototypes */
 
+__int64 system_seconds_since_1970(void);
+unsigned long system_seconds_since_1970_UNSAFE(void);
+__int64 system_performance_timer_frequency(void);
+
 /* ---------- globals */
 
 /* ---------- public code */
