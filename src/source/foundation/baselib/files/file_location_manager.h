@@ -8,7 +8,11 @@
 
 /* ---------- definitions */
 
+enum e_file_location;
+
 /* ---------- prototypes */
+
+extern char const * file_location_get_root_absolute_path(e_file_location location);
 
 /* ---------- globals */
 
