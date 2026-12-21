@@ -4,9 +4,22 @@
 
 /* ---------- headers */
 
+#include "omaha\math\real_math.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+union rgb_color
+{
+    real n[3];
+    struct
+    {
+        real red;
+        real green;
+        real blue;
+    };
+};
 
 /* ---------- prototypes */
 
@@ -15,4 +28,3 @@
 /* ---------- public code */
 
 #endif // __COLOR_MATH_H__
-
