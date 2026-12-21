@@ -10,9 +10,10 @@
 
 /* ---------- prototypes */
 
+extern void thread_sleep(unsigned long milliseconds);
+
 /* ---------- globals */
 
 /* ---------- public code */
 
 #endif // __THREAD_EXECUTION_WINDOWS_H__
-
