@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+void qsort_elements(void * base, long num, unsigned int width, bool (*const comp)(void const *, void const *, void const *), void const * data);
+
 /* ---------- globals */
 
 /* ---------- public code */
