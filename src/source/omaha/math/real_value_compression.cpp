@@ -1,226 +1,251 @@
 /* ---------- headers */
 
 #include "omaha\math\real_value_compression.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "baselib\system_time_xenon.h"
+#include "omaha\cseries\cseries_strings.h"
+
+#define XMASSERT(Expression) ((VOID)((Expression) || (XMAssert(#Expression, "C:\\SD\\Reach\\Publishing\\Main\\external_libraries\\xdk\\include\\xbox\\xnamathconvert.inl", __LINE__), 0)))
+#include <xtl.h>
+#include <xnamath.h>
+
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\math\\real_value_compression.cpp"
 
 /* ---------- constants */
 
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
+#define NONE (-1)
+#define PIN(x, lo, hi) __min(__max((x), (lo)), (hi))
+#define ROUND(x) ((x) + (real_sgn(x) * 0.5f))
 
 /* ---------- public code */
 
-/* ---------- private code */
+void c_dword_unit_vector::get_real_vector3d(vector3d * vector) const
+{
+    uncompress_DHenN3_to_real_vector3d_normalized(m_value, vector);
+    normalize3d(vector);
+}
 
-/* ---------- reverse engineering */
+void c_dword_unit_vector::set_real_vector3d(vector3d const * vector)
+{
+    m_value = compress_real_vector3d_normalized_to_DHenN3(vector);
+}
 
-// unsigned int const *const const `struct __vector4 __cdecl XMLoadUHenDN3(struct _XMUHENDN3const *)'::`2'::Shift; // "?Shift@?1??XMLoadUHenDN3@@YA?AU__vector4@@PBU_XMUHENDN3@@@Z@4QBIB"
-// unsigned int const *const const `struct __vector4 __cdecl XMLoadUHenDN3(struct _XMUHENDN3const *)'::`2'::C0; // "?C0@?1??XMLoadUHenDN3@@YA?AU__vector4@@PBU_XMUHENDN3@@@Z@4QBIB"
-// unsigned int const *const const `struct __vector4 __cdecl XMLoadDHenN3(struct _XMDHENN3const *)'::`2'::Scale; // "?Scale@?1??XMLoadDHenN3@@YA?AU__vector4@@PBU_XMDHENN3@@@Z@4QBIB"
-// unsigned int const *const const `struct __vector4 __cdecl XMLoadDHenN3(struct _XMDHENN3const *)'::`2'::Shift; // "?Shift@?1??XMLoadDHenN3@@YA?AU__vector4@@PBU_XMDHENN3@@@Z@4QBIB"
-// unsigned int const *const const `struct __vector4 __cdecl XMLoadDHen3(struct _XMDHEN3const *)'::`2'::Shift; // "?Shift@?1??XMLoadDHen3@@YA?AU__vector4@@PBU_XMDHEN3@@@Z@4QBIB"
-// unsigned int const *const const `void __cdecl XMStoreUHenDN3(struct _XMUHENDN3*, struct __vector4)'::`2'::C0; // "?C0@?1??XMStoreUHenDN3@@YAXPAU_XMUHENDN3@@U__vector4@@@Z@4QBIB"
-// unsigned int const *const const `void __cdecl XMStoreDHenN3(struct _XMDHENN3*, struct __vector4)'::`2'::C0; // "?C0@?1??XMStoreDHenN3@@YAXPAU_XMDHENN3@@U__vector4@@@Z@4QBIB"
-// unsigned int const *const const `void __cdecl XMStoreDHen3(struct _XMDHEN3*, struct __vector4)'::`2'::C0; // "?C0@?1??XMStoreDHen3@@YAXPAU_XMDHEN3@@U__vector4@@@Z@4QBIB"
+unsigned long c_dword_unit_vector::get_raw_long(void) const
+{
+    return m_value;
+}
 
-// public: void c_dword_unit_vector::get_real_vector3d(union vector3d *) const;
-// public: void c_dword_unit_vector::set_real_vector3d(union vector3d const *);
-// public: unsigned long c_dword_unit_vector::get_raw_long(void) const;
-// public: void c_word_quantized_position::get_real_point3d(union real_rectangle3d const *, union real_point3d *) const;
-// public: void c_word_quantized_position::set_real_point3d(union real_rectangle3d const *, union real_point3d const *);
-// public: void c_short_quaternion::get_real_quaternion(struct real32_quaternion *) const;
-// public: void c_short_quaternion::set_real_quaternion(struct real32_quaternion *);
-// public: void c_short_quaternion::get_real_matrix4x3(struct real_matrix4x3*) const;
-// public: void c_short_quaternion::set_real_matrix4x3(struct real_matrix4x3const *);
-// unsigned char compress_real_to_int8(float);
-// unsigned char compress_real_to_int8_clamp(float);
-// short compress_real_to_short_int16_clamp(float);
-// unsigned short compress_real_to_word_int16_clamp(float);
-// float uncompress_word_to_real_normalized(unsigned short);
-// unsigned long compress_real_vector4d_normalized_to_UDec4(union vector4d const *);
-// void uncompress_UDec4_to_real_vector4d_normalized(unsigned long, union vector4d *);
-// unsigned long compress_real_vector3d_normalized_to_DHenN3(union vector3d const *);
-// void uncompress_DHenN3_to_real_vector3d_normalized(unsigned long, union vector3d *);
-// unsigned long compress_real_vector3d_to_DHen3(union vector3d const *);
-// unsigned long compress_real_vector3d_to_UHenDN3(union vector3d const *);
-// void uncompress_DHen3_to_real_vector3d(unsigned long, union vector3d *);
-// void uncompress_UHenDN3_to_real_vector3d(unsigned long, union vector3d *);
-// float uncompress_int8_to_real(unsigned char);
-// float uncompress_int16_to_real(short);
-// public: _XMUHENDN3::_XMUHENDN3(void);
-// public: _XMDHENN3::_XMDHENN3(void);
-// public: _XMDHEN3::_XMDHEN3(void);
-// struct __vector4 XMLoadUHenDN3(struct _XMUHENDN3const *);
-// struct __vector4 XMLoadDHenN3(struct _XMDHENN3const *);
-// struct __vector4 XMLoadDHen3(struct _XMDHEN3const *);
-// void XMStoreUHenDN3(struct _XMUHENDN3*, struct __vector4);
-// void XMStoreDHenN3(struct _XMDHENN3*, struct __vector4);
-// void XMStoreDHen3(struct _XMDHEN3*, struct __vector4);
+void c_word_quantized_position::get_real_point3d(real_rectangle3d const * bounds, real_point3d * point) const
+{
+    real delta_x = bounds->x1 - bounds->x0;
+    real delta_y = bounds->y1 - bounds->y0;
+    real delta_z = bounds->z1 - bounds->z0;
+    ::set_real_point3d(point, bounds->x0, bounds->y0, bounds->z0);
+    if (delta_x > 0.0f)
+    {
+        point->x = bounds->x0 + (((real)m_x / 65535.0f) * delta_x);
+    }
+    if (delta_y > 0.0f)
+    {
+        point->y = bounds->y0 + (((real)m_y / 65535.0f) * delta_y);
+    }
+    if (delta_z > 0.0f)
+    {
+        point->z = bounds->z0 + (((real)m_z / 65535.0f) * delta_z);
+    }
+}
 
-//public: void c_dword_unit_vector::get_real_vector3d(union vector3d *) const
-//{
-//    mangled_ppc("?get_real_vector3d@c_dword_unit_vector@@QBAXPATvector3d@@@Z");
-//};
+void c_word_quantized_position::set_real_point3d(real_rectangle3d const * bounds, real_point3d const * point)
+{
+    real delta_x = bounds->x1 - bounds->x0;
+    real delta_y = bounds->y1 - bounds->y0;
+    real delta_z = bounds->z1 - bounds->z0;
+    m_z = 0;
+    m_y = 0;
+    m_x = 0;
+    if (delta_x > 0.0f)
+    {
+        m_x = (unsigned short)(PIN((point->x - bounds->x0) / delta_x, 0.0f, 1.0f) * 65535.0f);
+    }
+    if (delta_y > 0.0f)
+    {
+        m_y = (unsigned short)(PIN((point->y - bounds->y0) / delta_y, 0.0f, 1.0f) * 65535.0f);
+    }
+    if (delta_z > 0.0f)
+    {
+        m_z = (unsigned short)(PIN((point->z - bounds->z0) / delta_z, 0.0f, 1.0f) * 65535.0f);
+    }
+}
 
-//public: void c_dword_unit_vector::set_real_vector3d(union vector3d const *)
-//{
-//    mangled_ppc("?set_real_vector3d@c_dword_unit_vector@@QAAXPBTvector3d@@@Z");
-//};
+void c_short_quaternion::get_real_quaternion(real32_quaternion * quaternion) const
+{
+    quaternion->v.i = (real)m_i / 32767.0f;
+    quaternion->v.j = (real)m_j / 32767.0f;
+    quaternion->v.k = (real)m_k / 32767.0f;
+    quaternion->w = (real)m_w / 32767.0f;
+    quaternion_normalize(quaternion);
+    vassert_tag_debug_untracked_jul_11_2011(
+        92,
+        valid_real_quaternion(quaternion),
+        c_string_builder("%s: assert_valid_real_quaternion(%f, %f, %f / %f)", "quaternion", quaternion->v.i, quaternion->v.j, quaternion->v.k, quaternion->w));
+}
 
-//public: unsigned long c_dword_unit_vector::get_raw_long(void) const
-//{
-//    mangled_ppc("?get_raw_long@c_dword_unit_vector@@QBAKXZ");
-//};
+void c_short_quaternion::set_real_quaternion(real32_quaternion * quaternion)
+{
+    quaternion_normalize(quaternion);
+    vassert_tag_debug_untracked_jul_11_2011(
+        99,
+        valid_real_quaternion(quaternion),
+        c_string_builder("%s: assert_valid_real_quaternion(%f, %f, %f / %f)", "quaternion", quaternion->v.i, quaternion->v.j, quaternion->v.k, quaternion->w));
+    m_i = (short)(quaternion->v.i * 32767.0f);
+    m_j = (short)(quaternion->v.j * 32767.0f);
+    m_k = (short)(quaternion->v.k * 32767.0f);
+    m_w = (short)(quaternion->w * 32767.0f);
+}
 
-//public: void c_word_quantized_position::get_real_point3d(union real_rectangle3d const *, union real_point3d *) const
-//{
-//    mangled_ppc("?get_real_point3d@c_word_quantized_position@@QBAXPBTreal_rectangle3d@@PATreal_point3d@@@Z");
-//};
+void c_short_quaternion::get_real_matrix4x3(real_matrix4x3 * matrix) const
+{
+    real32_quaternion q;
+    get_real_quaternion(&q);
+    matrix4x3_rotation_from_quaternion(matrix, &q);
+}
 
-//public: void c_word_quantized_position::set_real_point3d(union real_rectangle3d const *, union real_point3d const *)
-//{
-//    mangled_ppc("?set_real_point3d@c_word_quantized_position@@QAAXPBTreal_rectangle3d@@PBTreal_point3d@@@Z");
-//};
+void c_short_quaternion::set_real_matrix4x3(real_matrix4x3 const * matrix)
+{
+    real32_quaternion q;
+    matrix3x3_rotation_to_quaternion(&matrix->matrix3x3, &q);
+    set_real_quaternion(&q);
+}
 
-//public: void c_short_quaternion::get_real_quaternion(struct real32_quaternion *) const
-//{
-//    mangled_ppc("?get_real_quaternion@c_short_quaternion@@QBAXPAUreal32_quaternion@@@Z");
-//};
+unsigned char compress_real_to_int8(real z)
+{
+    assert_tag_debug_untracked_jul_11_2011(128, z>=0.0f && z<=1.0f);
+    return (unsigned char)(long)ROUND(z * 255.0f);
+}
 
-//public: void c_short_quaternion::set_real_quaternion(struct real32_quaternion *)
-//{
-//    mangled_ppc("?set_real_quaternion@c_short_quaternion@@QAAXPAUreal32_quaternion@@@Z");
-//};
+unsigned char compress_real_to_int8_clamp(real z)
+{
+    return (unsigned char)(long)ROUND(PIN(z, 0.0f, 1.0f) * 255.0f);
+}
 
-//public: void c_short_quaternion::get_real_matrix4x3(struct real_matrix4x3*) const
-//{
-//    mangled_ppc("?get_real_matrix4x3@c_short_quaternion@@QBAXPAUreal_matrix4x3@@@Z");
-//};
+short compress_real_to_short_int16_clamp(real z)
+{
+    return (short)(long)ROUND(floor(PIN(z, -1.0f, 1.0f) * 32767.5f));
+}
 
-//public: void c_short_quaternion::set_real_matrix4x3(struct real_matrix4x3const *)
-//{
-//    mangled_ppc("?set_real_matrix4x3@c_short_quaternion@@QAAXPBUreal_matrix4x3@@@Z");
-//};
+unsigned short compress_real_to_word_int16_clamp(real z)
+{
+    return (unsigned short)(long)ROUND(floor(PIN(z, 0.0f, 1.0f) * 65535.0f));
+}
 
-//unsigned char compress_real_to_int8(float)
-//{
-//    mangled_ppc("?compress_real_to_int8@@YAEM@Z");
-//};
+real uncompress_word_to_real_normalized(unsigned short z)
+{
+    return (real)z / 65535.0f;
+}
 
-//unsigned char compress_real_to_int8_clamp(float)
-//{
-//    mangled_ppc("?compress_real_to_int8_clamp@@YAEM@Z");
-//};
+unsigned long compress_real_vector4d_normalized_to_UDec4(vector4d const * v)
+{
+    assert_tag_debug_untracked_jul_11_2011(159, v);
+    if (v->i < -k_real_epsilon || v->i > 1.0f + k_real_epsilon ||
+        v->j < -k_real_epsilon || v->j > 1.0f + k_real_epsilon ||
+        v->k < -k_real_epsilon || v->k > 1.0f + k_real_epsilon)
+    {
+        static unsigned long last_time = 0;
+        if (system_milliseconds() > last_time + 1000)
+        {
+            static volatile long x_event_category_index = NONE;
+            s_event_properties props = { _event_error, 0, x_event_category_index };
+            c_event_wrapper event(&props);
+            if (event_query(&props))
+            {
+                long category = event.process("the normalized position is out of bound, tell the importer guy to fix this bug.");
+                if (props.category_index == NONE)
+                {
+                    event_store_category(category, &x_event_category_index);
+                }
+            }
+            last_time = system_milliseconds();
+        }
+    }
+    real clamp_x = PIN(v->i, 0.0f, 1.0f);
+    unsigned long packed_x = (unsigned long)(clamp_x * 1023.0f) & 0x3FF;
+    real pin_y = PIN(v->j, 0.0f, 1.0f);
+    unsigned long yi = (unsigned long)(pin_y * 1023.0f) & 0x3FF;
+    real clamped_z = PIN(v->k, 0.0f, 1.0f);
+    unsigned long z_bits = (unsigned long)(clamped_z * 1023.0f) & 0x3FF;
+    real clamped_w = PIN(v->l, 0.0f, 1.0f);
+    unsigned long w = (unsigned long)(clamped_w * 3.0f);
+    return (w << 30) | (z_bits << 20) | (yi << 10) | (packed_x & 0x3FF);
+}
 
-//short compress_real_to_short_int16_clamp(float)
-//{
-//    mangled_ppc("?compress_real_to_short_int16_clamp@@YAFM@Z");
-//};
+void uncompress_UDec4_to_real_vector4d_normalized(unsigned long compressed, vector4d * v)
+{
+    v->i = (real)(compressed & 0x3FF) / 1023.0f;
+    v->j = (real)((compressed >> 10) & 0x3FF) / 1023.0f;
+    v->k = (real)((compressed >> 20) & 0x3FF) / 1023.0f;
+    v->l = (real)(compressed >> 30) / 3.0f;
+}
 
-//unsigned short compress_real_to_word_int16_clamp(float)
-//{
-//    mangled_ppc("?compress_real_to_word_int16_clamp@@YAGM@Z");
-//};
+unsigned long compress_real_vector3d_normalized_to_DHenN3(vector3d const * v)
+{
+    assert_tag_debug_untracked_jul_11_2011(223, v);
+    assert_tag_debug_untracked_jul_11_2011(225, v->i>=-1.0f-k_real_epsilon && v->i<=+1.0f+k_real_epsilon);
+    assert_tag_debug_untracked_jul_11_2011(226, v->j>=-1.0f-k_real_epsilon && v->j<=+1.0f+k_real_epsilon);
+    assert_tag_debug_untracked_jul_11_2011(227, v->k>=-1.0f-k_real_epsilon && v->k<=+1.0f+k_real_epsilon);
+    _XMDHENN3 out;
+    XMVECTOR vec = XMVectorSet(
+        real_pin(v->i, -1.0f, 1.0f),
+        real_pin(v->j, -1.0f, 1.0f),
+        real_pin(v->k, -1.0f, 1.0f),
+        1.0f);
+    XMStoreDHenN3(&out, vec);
+    return out.v;
+}
 
-//float uncompress_word_to_real_normalized(unsigned short)
-//{
-//    mangled_ppc("?uncompress_word_to_real_normalized@@YAMG@Z");
-//};
+void uncompress_DHenN3_to_real_vector3d_normalized(unsigned long compressed, vector3d * v)
+{
+    XMVECTOR vec = XMLoadDHenN3(reinterpret_cast<_XMDHENN3 const *>(&compressed));
+    set_real_vector3d(v, XMVectorGetX(vec), XMVectorGetY(vec), XMVectorGetZ(vec));
+}
 
-//unsigned long compress_real_vector4d_normalized_to_UDec4(union vector4d const *)
-//{
-//    mangled_ppc("?compress_real_vector4d_normalized_to_UDec4@@YAKPBTvector4d@@@Z");
-//};
+unsigned long compress_real_vector3d_to_DHen3(vector3d const * v)
+{
+    assert_tag_debug_untracked_jul_11_2011(252, v);
+    _XMDHEN3 compressed;
+    XMVECTOR vector = XMVectorSet(v->i, v->j, v->k, 1.0f);
+    XMStoreDHen3(&compressed, vector);
+    return compressed.v;
+}
 
-//void uncompress_UDec4_to_real_vector4d_normalized(unsigned long, union vector4d *)
-//{
-//    mangled_ppc("?uncompress_UDec4_to_real_vector4d_normalized@@YAXKPATvector4d@@@Z");
-//};
+unsigned long compress_real_vector3d_to_UHenDN3(vector3d const * v)
+{
+    assert_tag_debug_untracked_jul_11_2011(262, v);
+    _XMUHENDN3 compressed;
+    XMVECTOR vector = XMVectorSet(v->i, v->j, v->k, 1.0f);
+    XMStoreUHenDN3(&compressed, vector);
+    return compressed.v;
+}
 
-//unsigned long compress_real_vector3d_normalized_to_DHenN3(union vector3d const *)
-//{
-//    mangled_ppc("?compress_real_vector3d_normalized_to_DHenN3@@YAKPBTvector3d@@@Z");
-//};
+void uncompress_DHen3_to_real_vector3d(unsigned long compressed, vector3d * v)
+{
+    XMVECTOR vec = XMLoadDHen3(reinterpret_cast<_XMDHEN3 const *>(&compressed));
+    set_real_vector3d(v, XMVectorGetX(vec), XMVectorGetY(vec), XMVectorGetZ(vec));
+}
 
-//void uncompress_DHenN3_to_real_vector3d_normalized(unsigned long, union vector3d *)
-//{
-//    mangled_ppc("?uncompress_DHenN3_to_real_vector3d_normalized@@YAXKPATvector3d@@@Z");
-//};
+void uncompress_UHenDN3_to_real_vector3d(unsigned long compressed, vector3d * v)
+{
+    XMVECTOR vec = XMLoadUHenDN3(reinterpret_cast<_XMUHENDN3 const *>(&compressed));
+    set_real_vector3d(v, XMVectorGetX(vec), XMVectorGetY(vec), XMVectorGetZ(vec));
+}
 
-//unsigned long compress_real_vector3d_to_DHen3(union vector3d const *)
-//{
-//    mangled_ppc("?compress_real_vector3d_to_DHen3@@YAKPBTvector3d@@@Z");
-//};
+real uncompress_int8_to_real(unsigned char compressed)
+{
+    return (real)compressed / 255.0f;
+}
 
-//unsigned long compress_real_vector3d_to_UHenDN3(union vector3d const *)
-//{
-//    mangled_ppc("?compress_real_vector3d_to_UHenDN3@@YAKPBTvector3d@@@Z");
-//};
-
-//void uncompress_DHen3_to_real_vector3d(unsigned long, union vector3d *)
-//{
-//    mangled_ppc("?uncompress_DHen3_to_real_vector3d@@YAXKPATvector3d@@@Z");
-//};
-
-//void uncompress_UHenDN3_to_real_vector3d(unsigned long, union vector3d *)
-//{
-//    mangled_ppc("?uncompress_UHenDN3_to_real_vector3d@@YAXKPATvector3d@@@Z");
-//};
-
-//float uncompress_int8_to_real(unsigned char)
-//{
-//    mangled_ppc("?uncompress_int8_to_real@@YAME@Z");
-//};
-
-//float uncompress_int16_to_real(short)
-//{
-//    mangled_ppc("?uncompress_int16_to_real@@YAMF@Z");
-//};
-
-//public: _XMUHENDN3::_XMUHENDN3(void)
-//{
-//    mangled_ppc("??0_XMUHENDN3@@QAA@XZ");
-//};
-
-//public: _XMDHENN3::_XMDHENN3(void)
-//{
-//    mangled_ppc("??0_XMDHENN3@@QAA@XZ");
-//};
-
-//public: _XMDHEN3::_XMDHEN3(void)
-//{
-//    mangled_ppc("??0_XMDHEN3@@QAA@XZ");
-//};
-
-//struct __vector4 XMLoadUHenDN3(struct _XMUHENDN3const *)
-//{
-//    mangled_ppc("?XMLoadUHenDN3@@YA?AU__vector4@@PBU_XMUHENDN3@@@Z");
-//};
-
-//struct __vector4 XMLoadDHenN3(struct _XMDHENN3const *)
-//{
-//    mangled_ppc("?XMLoadDHenN3@@YA?AU__vector4@@PBU_XMDHENN3@@@Z");
-//};
-
-//struct __vector4 XMLoadDHen3(struct _XMDHEN3const *)
-//{
-//    mangled_ppc("?XMLoadDHen3@@YA?AU__vector4@@PBU_XMDHEN3@@@Z");
-//};
-
-//void XMStoreUHenDN3(struct _XMUHENDN3*, struct __vector4)
-//{
-//    mangled_ppc("?XMStoreUHenDN3@@YAXPAU_XMUHENDN3@@U__vector4@@@Z");
-//};
-
-//void XMStoreDHenN3(struct _XMDHENN3*, struct __vector4)
-//{
-//    mangled_ppc("?XMStoreDHenN3@@YAXPAU_XMDHENN3@@U__vector4@@@Z");
-//};
-
-//void XMStoreDHen3(struct _XMDHEN3*, struct __vector4)
-//{
-//    mangled_ppc("?XMStoreDHen3@@YAXPAU_XMDHEN3@@U__vector4@@@Z");
-//};
-
+real uncompress_int16_to_real(short compressed)
+{
+    return ((real)compressed * 2.0f + 1.0f) / 65535.0f;
+}

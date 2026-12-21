@@ -4,9 +4,21 @@
 
 /* ---------- headers */
 
+#include "omaha\math\real_math.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+template <long k_maximum_points>
+class c_triangulation
+{
+public:
+    bool calculate(real_point3d const * points, long count, vector3d const * normal);
+
+protected:
+    unsigned char m_storage[368];
+};
 
 /* ---------- prototypes */
 

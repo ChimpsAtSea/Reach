@@ -1,8 +1,21 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\sound\\sound_math.cpp"
+
 /* ---------- headers */
 
 #include "omaha\sound\sound_math.h"
 
 /* ---------- constants */
+
+static real const k_diagonal_component = 0.70710677f;
+
+static vector3d const k_speaker_positions[k_number_of_positional_speakers_plus_center] =
+{
+    { { k_diagonal_component, k_diagonal_component, 0.0f } },
+    { { k_diagonal_component, -k_diagonal_component, 0.0f } },
+    { { -k_diagonal_component, k_diagonal_component, 0.0f } },
+    { { -k_diagonal_component, -k_diagonal_component, 0.0f } },
+    { { k_diagonal_component, 0.0f, 0.0f } },
+};
 
 /* ---------- definitions */
 
@@ -12,110 +25,129 @@
 
 /* ---------- public code */
 
+float calculate_individual_positional_speaker_gain(
+    vector3d const * localized_and_normalized_sound_position,
+    e_sound_speaker speaker_index,
+    bool use_exp)
+{
+    float attenuation = 0.0f;
+
+    assert_tag_debug_untracked_jul_11_2011(31, VALID_INDEX(speaker_index, k_number_of_positional_speakers_plus_center));
+    if (VALID_INDEX(speaker_index, k_number_of_positional_speakers_plus_center))
+    {
+        float decay = 0.2f;
+        vector3d difference;
+
+        if (use_exp)
+        {
+            difference.n[0] = (localized_and_normalized_sound_position->n[0] - k_speaker_positions[speaker_index].n[0]) / 2.0f;
+            difference.n[1] = (localized_and_normalized_sound_position->n[1] - k_speaker_positions[speaker_index].n[1]) / 2.0f;
+            difference.n[2] = (localized_and_normalized_sound_position->n[2] - k_speaker_positions[speaker_index].n[2]) / 2.0f;
+            attenuation = magnitude_squared3d(&difference);
+            attenuation = PIN(attenuation, 0.0f, 1.0f);
+        }
+        else
+        {
+            difference.n[0] = localized_and_normalized_sound_position->n[0] - k_speaker_positions[speaker_index].n[0];
+            difference.n[1] = localized_and_normalized_sound_position->n[1] - k_speaker_positions[speaker_index].n[1];
+            difference.n[2] = localized_and_normalized_sound_position->n[2] - k_speaker_positions[speaker_index].n[2];
+            attenuation = magnitude3d(&difference);
+            attenuation = 1.0f - expf(-power(2.0f, attenuation) * decay);
+        }
+    }
+
+    return 1.0f - attenuation;
+}
+
+float calculate_individual_positional_speaker_gain_vap(
+    vector3d const * localized_and_normalized_sound_position,
+    e_sound_speaker speaker_index)
+{
+    float gain = dot_product3d(localized_and_normalized_sound_position, &k_speaker_positions[speaker_index]);
+    return PIN(gain, 0.0f, 1.0f);
+}
+
+void calculate_positional_speaker_gain(
+    vector3d const * localized_and_normalized_sound_position,
+    s_static_array<float, 4> * out_speaker_gains,
+    bool use_exp)
+{
+    assert_tag_debug_untracked_jul_11_2011(78, localized_and_normalized_sound_position);
+    assert_tag_debug_untracked_jul_11_2011(79, out_speaker_gains);
+
+    s_static_array<float, 5> speaker_gains;
+    calculate_positional_speaker_gain_internal(
+        localized_and_normalized_sound_position,
+        &speaker_gains,
+        use_exp,
+        k_number_of_positional_speakers);
+
+    (*out_speaker_gains)[0] = speaker_gains[0];
+    (*out_speaker_gains)[1] = speaker_gains[1];
+    (*out_speaker_gains)[2] = speaker_gains[2];
+    (*out_speaker_gains)[3] = speaker_gains[3];
+}
+
+void calculate_positional_plus_center_speaker_gain(
+    vector3d const * localized_and_normalized_sound_position,
+    s_static_array<float, 5> * out_speaker_gains,
+    bool use_exp)
+{
+    assert_tag_debug_untracked_jul_11_2011(96, localized_and_normalized_sound_position);
+    assert_tag_debug_untracked_jul_11_2011(97, out_speaker_gains);
+
+    calculate_positional_speaker_gain_internal(
+        localized_and_normalized_sound_position,
+        out_speaker_gains,
+        use_exp,
+        k_number_of_positional_speakers_plus_center);
+}
+
+float calculate_distance_attenuation(
+    s_sound_transmission_envelope const & envelope,
+    float distance)
+{
+    float gain = envelope.points.empty() ? 1.0f : envelope.points.get_top()->gain;
+
+    for (long index = 0, count = envelope.points.count(); index < count; index++)
+    {
+        s_sound_transmission_envelope::envelope_point const * point = &envelope.points[index];
+        if (distance < point->distance)
+        {
+            if (index == 0 || realcmp(point->distance, envelope.points[index - 1].distance))
+            {
+                gain = point->gain;
+            }
+            else
+            {
+                s_sound_transmission_envelope::envelope_point const * previous_point = &envelope.points[index - 1];
+                float t = (previous_point->distance * (point->distance - distance)) / (distance * (point->distance - previous_point->distance));
+                gain = point->gain + (previous_point->gain - point->gain) * t;
+            }
+            break;
+        }
+    }
+
+    return gain;
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void calculate_positional_speaker_gain_internal(
+    vector3d const * localized_and_normalized_sound_position,
+    s_static_array<float, 5> * out_speaker_gains,
+    bool use_exp,
+    long speaker_count)
+{
+    assert_tag_debug_untracked_jul_11_2011(151, localized_and_normalized_sound_position);
+    assert_tag_debug_untracked_jul_11_2011(152, out_speaker_gains);
+    assert_tag_debug_untracked_jul_11_2011(153, speaker_count <= NUMBEROF(k_speaker_positions));
 
-// float calculate_individual_positional_speaker_gain(union vector3d const *, enum e_sound_speaker, bool);
-// float calculate_individual_positional_speaker_gain_vap(union vector3d const *, enum e_sound_speaker);
-// void calculate_positional_speaker_gain(union vector3d const *, class s_static_array<float, 4> *, bool);
-// void calculate_positional_plus_center_speaker_gain(union vector3d const *, class s_static_array<float, 5> *, bool);
-// float calculate_distance_attenuation(struct s_sound_transmission_envelope const &, float);
-// void calculate_positional_speaker_gain_internal(union vector3d const *, class s_static_array<float, 5> *, bool, long);
-// public: bool c_static_stack<struct s_sound_transmission_envelope::envelope_point, 6>::empty(void) const;
-// public: struct s_sound_transmission_envelope::envelope_point const & c_static_stack<struct s_sound_transmission_envelope::envelope_point, 6>::operator[](long) const;
-// public: struct s_sound_transmission_envelope::envelope_point const * c_static_stack<struct s_sound_transmission_envelope::envelope_point, 6>::get_top(void) const;
-// public: long c_static_stack<struct s_sound_transmission_envelope::envelope_point, 6>::top(void) const;
-// public: struct s_sound_transmission_envelope::envelope_point const * c_static_stack<struct s_sound_transmission_envelope::envelope_point, 6>::get(long) const;
-// public: float & s_static_array<float, 4>::operator[]<int>(int);
-// public: float & s_static_array<float, 5>::operator[]<int>(int);
-// public: float & s_static_array<float, 5>::operator[]<long>(long);
-// public: static bool s_static_array<float, 4>::valid<int>(int);
-// public: static bool s_static_array<float, 5>::valid<int>(int);
-// public: static bool s_static_array<float, 5>::valid<long>(long);
-
-//float calculate_individual_positional_speaker_gain(union vector3d const *, enum e_sound_speaker, bool)
-//{
-//    mangled_ppc("?calculate_individual_positional_speaker_gain@@YAMPBTvector3d@@W4e_sound_speaker@@_N@Z");
-//};
-
-//float calculate_individual_positional_speaker_gain_vap(union vector3d const *, enum e_sound_speaker)
-//{
-//    mangled_ppc("?calculate_individual_positional_speaker_gain_vap@@YAMPBTvector3d@@W4e_sound_speaker@@@Z");
-//};
-
-//void calculate_positional_speaker_gain(union vector3d const *, class s_static_array<float, 4> *, bool)
-//{
-//    mangled_ppc("?calculate_positional_speaker_gain@@YAXPBTvector3d@@PAV?$s_static_array@M$03@@_N@Z");
-//};
-
-//void calculate_positional_plus_center_speaker_gain(union vector3d const *, class s_static_array<float, 5> *, bool)
-//{
-//    mangled_ppc("?calculate_positional_plus_center_speaker_gain@@YAXPBTvector3d@@PAV?$s_static_array@M$04@@_N@Z");
-//};
-
-//float calculate_distance_attenuation(struct s_sound_transmission_envelope const &, float)
-//{
-//    mangled_ppc("?calculate_distance_attenuation@@YAMABUs_sound_transmission_envelope@@M@Z");
-//};
-
-//void calculate_positional_speaker_gain_internal(union vector3d const *, class s_static_array<float, 5> *, bool, long)
-//{
-//    mangled_ppc("?calculate_positional_speaker_gain_internal@@YAXPBTvector3d@@PAV?$s_static_array@M$04@@_NJ@Z");
-//};
-
-//public: bool c_static_stack<struct s_sound_transmission_envelope::envelope_point, 6>::empty(void) const
-//{
-//    mangled_ppc("?empty@?$c_static_stack@Uenvelope_point@s_sound_transmission_envelope@@$05@@QBA_NXZ");
-//};
-
-//public: struct s_sound_transmission_envelope::envelope_point const & c_static_stack<struct s_sound_transmission_envelope::envelope_point, 6>::operator[](long) const
-//{
-//    mangled_ppc("??A?$c_static_stack@Uenvelope_point@s_sound_transmission_envelope@@$05@@QBAABUenvelope_point@s_sound_transmission_envelope@@J@Z");
-//};
-
-//public: struct s_sound_transmission_envelope::envelope_point const * c_static_stack<struct s_sound_transmission_envelope::envelope_point, 6>::get_top(void) const
-//{
-//    mangled_ppc("?get_top@?$c_static_stack@Uenvelope_point@s_sound_transmission_envelope@@$05@@QBAPBUenvelope_point@s_sound_transmission_envelope@@XZ");
-//};
-
-//public: long c_static_stack<struct s_sound_transmission_envelope::envelope_point, 6>::top(void) const
-//{
-//    mangled_ppc("?top@?$c_static_stack@Uenvelope_point@s_sound_transmission_envelope@@$05@@QBAJXZ");
-//};
-
-//public: struct s_sound_transmission_envelope::envelope_point const * c_static_stack<struct s_sound_transmission_envelope::envelope_point, 6>::get(long) const
-//{
-//    mangled_ppc("?get@?$c_static_stack@Uenvelope_point@s_sound_transmission_envelope@@$05@@QBAPBUenvelope_point@s_sound_transmission_envelope@@J@Z");
-//};
-
-//public: float & s_static_array<float, 4>::operator[]<int>(int)
-//{
-//    mangled_ppc("??$?AH@?$s_static_array@M$03@@QAAAAMH@Z");
-//};
-
-//public: float & s_static_array<float, 5>::operator[]<int>(int)
-//{
-//    mangled_ppc("??$?AH@?$s_static_array@M$04@@QAAAAMH@Z");
-//};
-
-//public: float & s_static_array<float, 5>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@M$04@@QAAAAMJ@Z");
-//};
-
-//public: static bool s_static_array<float, 4>::valid<int>(int)
-//{
-//    mangled_ppc("??$valid@H@?$s_static_array@M$03@@SA_NH@Z");
-//};
-
-//public: static bool s_static_array<float, 5>::valid<int>(int)
-//{
-//    mangled_ppc("??$valid@H@?$s_static_array@M$04@@SA_NH@Z");
-//};
-
-//public: static bool s_static_array<float, 5>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@M$04@@SA_NJ@Z");
-//};
-
+    for (long speaker_index = 0; speaker_index < speaker_count; speaker_index++)
+    {
+        (*out_speaker_gains)[speaker_index] = calculate_individual_positional_speaker_gain(
+            localized_and_normalized_sound_position,
+            static_cast<e_sound_speaker>(speaker_index),
+            use_exp);
+    }
+}
