@@ -1,541 +1,449 @@
 /* ---------- headers */
 
+#include <algorithm>
+
 #include "omaha\tag_files\tag_resource_cache_address_cache.h"
 
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
-
-/* ---------- public code */
-
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: void c_tag_resource_address_cache::allocate_storage(unsigned long, unsigned long, unsigned long, class c_allocation_interface *);
-// public: void c_wrapped_flags::set_bits(class c_basic_buffer<void>, unsigned long);
-// public: void c_tag_resource_address_cache::initialize_for_new_map(unsigned long, unsigned long, unsigned long, class c_allocation_interface *);
-// public: void c_tag_resource_address_cache::free_storage(void);
-// public: void c_tag_resource_address_cache::dispose_from_old_map(void);
-// public: void c_tag_resource_address_cache::initialize_resource_address(long, void *);
-// public: void c_tag_resource_address_cache::dispose_resource_address(long, void const *);
-// public: void c_tag_resource_address_cache::activate_resource_address(long, unsigned __int64, void const *);
-// public: void c_tag_resource_address_cache::staleify_resource_address(long);
-// public: bool c_tag_resource_address_cache::any_unlocked_resources_possibly_published(void) const;
-// public: bool c_tag_resource_address_cache::is_block_published(long) const;
-// public: bool c_tag_resource_address_cache::is_resource_published(long) const;
-// public: class c_wrapped_flags const & c_tag_resource_address_cache::get_available_resource_flags(void) const;
-// public: bool c_tag_resource_address_cache::is_resource_address_ready(long) const;
-// private: bool c_tag_resource_address_cache::is_block_index_locked(long) const;
-// private: bool c_tag_resource_address_cache::is_resource_address_locked(long) const;
-// public: void c_tag_resource_address_cache::mark_required_resource(long);
-// public: void c_tag_resource_address_cache::mark_unrequired_resource(long);
-// public: void c_tag_resource_address_cache::clear_demanded_flags(void);
-// public: void c_tag_resource_address_cache::mark_demanded_resource(long);
-// public: bool c_tag_resource_address_cache::is_external_resource_demanded(long) const;
-// public: void c_tag_resource_address_cache::populate_access_cache(class c_tag_resource_cache_file_access_cache *, bool);
-// public: void c_tag_resource_address_cache::verify_all_required_resources_are_available(class c_tag_resource_cache_file_access_cache const *);
-// public: void c_tag_resource_address_cache::purge_access_cache(class c_tag_resource_cache_file_access_cache const *);
-// private: struct c_tag_resource_address_cache::s_published_resources_state * c_tag_resource_address_cache::find_or_add_cached_published_state(class c_tag_resource_cache_file_access_cache const *);
-// private: struct c_tag_resource_address_cache::s_published_resources_state * c_tag_resource_address_cache::find_cached_published_state(class c_tag_resource_cache_file_access_cache const *);
-// private: struct c_tag_resource_address_cache::s_published_resources_state * c_tag_resource_address_cache::find_cached_published_state_internal(class c_tag_resource_cache_file_access_cache const *);
-// public: class c_tag_resource_address_cache_control_interface * c_tag_resource_address_cache::get_controller_interface(void);
-// private: void c_tag_resource_address_cache_control_interface::initialize_for_new_map(class c_tag_resource_address_cache *);
-// private: void c_tag_resource_address_cache_control_interface::dispose_from_old_map(void);
-// public: void c_tag_resource_address_cache_control_interface::publish_resource_address(long, unsigned __int64, void *);
-// public: void c_tag_resource_address_cache_control_interface::staleify_resource_address(long);
-// public: bool c_tag_resource_address_cache_control_interface::resource_address_published(long);
-// public: void c_tag_resource_address_cache_control_interface::clear_demanded_flags(void);
-// public: void c_tag_resource_address_cache_control_interface::mark_demanded_resource(long);
-// public: bool c_tag_resource_address_cache_control_interface::is_resource_demanded(long);
-// public: void c_tag_resource_address_cache_control_interface::mark_required_resource(long);
-// public: void c_tag_resource_address_cache_control_interface::mark_unrequired_resource(long);
-// public: class c_wrapped_flags const & c_tag_resource_address_cache_control_interface::get_published_resource_flags(void);
-// public: struct c_tag_resource_address_cache::s_cached_resource_state * c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state>::begin(void);
-// public: struct c_tag_resource_address_cache::s_cached_resource_state * c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state>::end(void);
-// public: struct c_tag_resource_address_cache::s_cached_resource_state & c_array_operator_interface<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state>, struct c_tag_resource_address_cache::s_cached_resource_state>::operator[](long);
-// public: void c_array_operator_interface<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state>, struct c_tag_resource_address_cache::s_cached_resource_state>::set_all(struct c_tag_resource_address_cache::s_cached_resource_state const &);
-// public: long c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state>::count(void) const;
-// public: struct c_tag_resource_address_cache::s_published_resources_state & c_array_operator_interface<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state>, struct c_tag_resource_address_cache::s_published_resources_state>::operator[](long);
-// public: struct c_tag_resource_address_cache::s_published_resources_state const & c_array_operator_interface<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state>, struct c_tag_resource_address_cache::s_published_resources_state>::operator[](long) const;
-// public: struct c_tag_resource_address_cache::s_published_resources_state * c_array_operator_interface<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state>, struct c_tag_resource_address_cache::s_published_resources_state>::get_element(long);
-// public: struct c_tag_resource_address_cache::s_cached_resource_state * c_array_operator_interface<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state>, struct c_tag_resource_address_cache::s_cached_resource_state>::begin(void);
-// public: struct c_tag_resource_address_cache::s_cached_resource_state * c_array_operator_interface<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state>, struct c_tag_resource_address_cache::s_cached_resource_state>::end(void);
-// public: bool c_array_operator_interface<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state>, struct c_tag_resource_address_cache::s_cached_resource_state>::valid_index(long) const;
-// public: class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state> * c_recursive_template_pattern<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state> >::get_super_class(void);
-// public: struct c_tag_resource_address_cache::s_published_resources_state * c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state>::begin(void);
-// public: struct c_tag_resource_address_cache::s_published_resources_state const * c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state>::begin(void) const;
-// public: struct c_tag_resource_address_cache::s_published_resources_state * c_array_operator_interface<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state>, struct c_tag_resource_address_cache::s_published_resources_state>::begin(void);
-// public: bool c_array_operator_interface<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state>, struct c_tag_resource_address_cache::s_published_resources_state>::valid_index(long) const;
-// public: class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state> * c_recursive_template_pattern<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state> >::get_super_class(void);
-// public: class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state> const * c_recursive_template_pattern<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state> >::get_super_class(void) const;
-// public: long c_array_operator_interface<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state>, struct c_tag_resource_address_cache::s_cached_resource_state>::count(void) const;
-// public: long c_array_operator_interface<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state>, struct c_tag_resource_address_cache::s_published_resources_state>::count(void) const;
-// public: long c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state>::count(void) const;
-// public: class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state> const * c_recursive_template_pattern<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state> >::get_super_class(void) const;
-// struct s_allocation_description_holder make_allocation_description<struct c_tag_resource_address_cache::s_cached_resource_state>(class c_wrapped_array<struct c_tag_resource_address_cache::s_cached_resource_state> &, unsigned long);
-// struct s_allocation_description_holder make_allocation_description<struct c_tag_resource_address_cache::s_published_resources_state>(class c_wrapped_array<struct c_tag_resource_address_cache::s_published_resources_state> &, unsigned long);
-// void std::fill<struct c_tag_resource_address_cache::s_cached_resource_state *, struct c_tag_resource_address_cache::s_cached_resource_state>(struct c_tag_resource_address_cache::s_cached_resource_state *, struct c_tag_resource_address_cache::s_cached_resource_state *, struct c_tag_resource_address_cache::s_cached_resource_state const &);
-// public: c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_cached_resource_state>::c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_cached_resource_state>(class c_wrapped_array<struct c_tag_resource_address_cache::s_cached_resource_state> &, unsigned long);
-// public: virtual unsigned long c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_cached_resource_state>::get_unaligned_size(void) const;
-// public: virtual unsigned long c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_cached_resource_state>::get_alignment_bits(void) const;
-// public: virtual void c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_cached_resource_state>::assign_storage(class c_raw_storage_buffer_iterator &) const;
-// public: c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_published_resources_state>::c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_published_resources_state>(class c_wrapped_array<struct c_tag_resource_address_cache::s_published_resources_state> &, unsigned long);
-// public: virtual unsigned long c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_published_resources_state>::get_unaligned_size(void) const;
-// public: virtual unsigned long c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_published_resources_state>::get_alignment_bits(void) const;
-// public: virtual void c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_published_resources_state>::assign_storage(class c_raw_storage_buffer_iterator &) const;
-// struct s_allocation_description_holder make_into_description_holder<class c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_cached_resource_state> >(class c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_cached_resource_state>);
-// struct s_allocation_description_holder make_into_description_holder<class c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_published_resources_state> >(class c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_published_resources_state>);
-// struct c_tag_resource_address_cache::s_cached_resource_state * std::_Checked_base<struct c_tag_resource_address_cache::s_cached_resource_state *>(struct c_tag_resource_address_cache::s_cached_resource_state *&);
-// void std::_Fill<struct c_tag_resource_address_cache::s_cached_resource_state *, struct c_tag_resource_address_cache::s_cached_resource_state>(struct c_tag_resource_address_cache::s_cached_resource_state *, struct c_tag_resource_address_cache::s_cached_resource_state *, struct c_tag_resource_address_cache::s_cached_resource_state const &);
-// unsigned long get_total_unaligned_raw_size<struct c_tag_resource_address_cache::s_cached_resource_state>(long);
-// public: void c_raw_storage_buffer_iterator::set_wrapped_array<class c_wrapped_array, struct c_tag_resource_address_cache::s_cached_resource_state>(class c_wrapped_array<struct c_tag_resource_address_cache::s_cached_resource_state> &, long);
-// unsigned long get_total_unaligned_raw_size<struct c_tag_resource_address_cache::s_published_resources_state>(long);
-// public: void c_raw_storage_buffer_iterator::set_wrapped_array<class c_wrapped_array, struct c_tag_resource_address_cache::s_published_resources_state>(class c_wrapped_array<struct c_tag_resource_address_cache::s_published_resources_state> &, long);
-// struct c_tag_resource_address_cache::s_cached_resource_state * std::_Checked_base<struct c_tag_resource_address_cache::s_cached_resource_state *>(struct c_tag_resource_address_cache::s_cached_resource_state *&, struct std::_Unchanged_checked_iterator_base_type_tag);
-// void std::_Debug_range<struct c_tag_resource_address_cache::s_cached_resource_state *>(struct c_tag_resource_address_cache::s_cached_resource_state *, struct c_tag_resource_address_cache::s_cached_resource_state *, wchar_t const *, unsigned int);
-// public: struct c_tag_resource_address_cache::s_cached_resource_state * c_raw_storage_buffer_iterator::get_array_elements<struct c_tag_resource_address_cache::s_cached_resource_state>(long);
-// public: struct c_tag_resource_address_cache::s_published_resources_state * c_raw_storage_buffer_iterator::get_array_elements<struct c_tag_resource_address_cache::s_published_resources_state>(long);
-// struct std::random_access_iterator_tag std::_Iter_cat<struct c_tag_resource_address_cache::s_cached_resource_state *>(struct c_tag_resource_address_cache::s_cached_resource_state *const &);
-// void std::_Debug_range2<struct c_tag_resource_address_cache::s_cached_resource_state *>(struct c_tag_resource_address_cache::s_cached_resource_state *, struct c_tag_resource_address_cache::s_cached_resource_state *, wchar_t const *, unsigned int, struct std::random_access_iterator_tag);
-// void std::_Debug_pointer<struct c_tag_resource_address_cache::s_cached_resource_state>(struct c_tag_resource_address_cache::s_cached_resource_state *, wchar_t const *, unsigned int);
-
-//public: void c_tag_resource_address_cache::allocate_storage(unsigned long, unsigned long, unsigned long, class c_allocation_interface *)
-//{
-//    mangled_ppc("?allocate_storage@c_tag_resource_address_cache@@QAAXKKKPAVc_allocation_interface@@@Z");
-//};
-
-//public: void c_wrapped_flags::set_bits(class c_basic_buffer<void>, unsigned long)
-//{
-//    mangled_ppc("?set_bits@c_wrapped_flags@@QAAXV?$c_basic_buffer@X@@K@Z");
-//};
-
-//public: void c_tag_resource_address_cache::initialize_for_new_map(unsigned long, unsigned long, unsigned long, class c_allocation_interface *)
-//{
-//    mangled_ppc("?initialize_for_new_map@c_tag_resource_address_cache@@QAAXKKKPAVc_allocation_interface@@@Z");
-//};
-
-//public: void c_tag_resource_address_cache::free_storage(void)
-//{
-//    mangled_ppc("?free_storage@c_tag_resource_address_cache@@QAAXXZ");
-//};
-
-//public: void c_tag_resource_address_cache::dispose_from_old_map(void)
-//{
-//    mangled_ppc("?dispose_from_old_map@c_tag_resource_address_cache@@QAAXXZ");
-//};
-
-//public: void c_tag_resource_address_cache::initialize_resource_address(long, void *)
-//{
-//    mangled_ppc("?initialize_resource_address@c_tag_resource_address_cache@@QAAXJPAX@Z");
-//};
-
-//public: void c_tag_resource_address_cache::dispose_resource_address(long, void const *)
-//{
-//    mangled_ppc("?dispose_resource_address@c_tag_resource_address_cache@@QAAXJPBX@Z");
-//};
-
-//public: void c_tag_resource_address_cache::activate_resource_address(long, unsigned __int64, void const *)
-//{
-//    mangled_ppc("?activate_resource_address@c_tag_resource_address_cache@@QAAXJ_KPBX@Z");
-//};
-
-//public: void c_tag_resource_address_cache::staleify_resource_address(long)
-//{
-//    mangled_ppc("?staleify_resource_address@c_tag_resource_address_cache@@QAAXJ@Z");
-//};
-
-//public: bool c_tag_resource_address_cache::any_unlocked_resources_possibly_published(void) const
-//{
-//    mangled_ppc("?any_unlocked_resources_possibly_published@c_tag_resource_address_cache@@QBA_NXZ");
-//};
-
-//public: bool c_tag_resource_address_cache::is_block_published(long) const
-//{
-//    mangled_ppc("?is_block_published@c_tag_resource_address_cache@@QBA_NJ@Z");
-//};
-
-//public: bool c_tag_resource_address_cache::is_resource_published(long) const
-//{
-//    mangled_ppc("?is_resource_published@c_tag_resource_address_cache@@QBA_NJ@Z");
-//};
-
-//public: class c_wrapped_flags const & c_tag_resource_address_cache::get_available_resource_flags(void) const
-//{
-//    mangled_ppc("?get_available_resource_flags@c_tag_resource_address_cache@@QBAABVc_wrapped_flags@@XZ");
-//};
-
-//public: bool c_tag_resource_address_cache::is_resource_address_ready(long) const
-//{
-//    mangled_ppc("?is_resource_address_ready@c_tag_resource_address_cache@@QBA_NJ@Z");
-//};
-
-//private: bool c_tag_resource_address_cache::is_block_index_locked(long) const
-//{
-//    mangled_ppc("?is_block_index_locked@c_tag_resource_address_cache@@ABA_NJ@Z");
-//};
-
-//private: bool c_tag_resource_address_cache::is_resource_address_locked(long) const
-//{
-//    mangled_ppc("?is_resource_address_locked@c_tag_resource_address_cache@@ABA_NJ@Z");
-//};
-
-//public: void c_tag_resource_address_cache::mark_required_resource(long)
-//{
-//    mangled_ppc("?mark_required_resource@c_tag_resource_address_cache@@QAAXJ@Z");
-//};
-
-//public: void c_tag_resource_address_cache::mark_unrequired_resource(long)
-//{
-//    mangled_ppc("?mark_unrequired_resource@c_tag_resource_address_cache@@QAAXJ@Z");
-//};
-
-//public: void c_tag_resource_address_cache::clear_demanded_flags(void)
-//{
-//    mangled_ppc("?clear_demanded_flags@c_tag_resource_address_cache@@QAAXXZ");
-//};
-
-//public: void c_tag_resource_address_cache::mark_demanded_resource(long)
-//{
-//    mangled_ppc("?mark_demanded_resource@c_tag_resource_address_cache@@QAAXJ@Z");
-//};
-
-//public: bool c_tag_resource_address_cache::is_external_resource_demanded(long) const
-//{
-//    mangled_ppc("?is_external_resource_demanded@c_tag_resource_address_cache@@QBA_NJ@Z");
-//};
-
-//public: void c_tag_resource_address_cache::populate_access_cache(class c_tag_resource_cache_file_access_cache *, bool)
-//{
-//    mangled_ppc("?populate_access_cache@c_tag_resource_address_cache@@QAAXPAVc_tag_resource_cache_file_access_cache@@_N@Z");
-//};
-
-//public: void c_tag_resource_address_cache::verify_all_required_resources_are_available(class c_tag_resource_cache_file_access_cache const *)
-//{
-//    mangled_ppc("?verify_all_required_resources_are_available@c_tag_resource_address_cache@@QAAXPBVc_tag_resource_cache_file_access_cache@@@Z");
-//};
-
-//public: void c_tag_resource_address_cache::purge_access_cache(class c_tag_resource_cache_file_access_cache const *)
-//{
-//    mangled_ppc("?purge_access_cache@c_tag_resource_address_cache@@QAAXPBVc_tag_resource_cache_file_access_cache@@@Z");
-//};
-
-//private: struct c_tag_resource_address_cache::s_published_resources_state * c_tag_resource_address_cache::find_or_add_cached_published_state(class c_tag_resource_cache_file_access_cache const *)
-//{
-//    mangled_ppc("?find_or_add_cached_published_state@c_tag_resource_address_cache@@AAAPAUs_published_resources_state@1@PBVc_tag_resource_cache_file_access_cache@@@Z");
-//};
-
-//private: struct c_tag_resource_address_cache::s_published_resources_state * c_tag_resource_address_cache::find_cached_published_state(class c_tag_resource_cache_file_access_cache const *)
-//{
-//    mangled_ppc("?find_cached_published_state@c_tag_resource_address_cache@@AAAPAUs_published_resources_state@1@PBVc_tag_resource_cache_file_access_cache@@@Z");
-//};
-
-//private: struct c_tag_resource_address_cache::s_published_resources_state * c_tag_resource_address_cache::find_cached_published_state_internal(class c_tag_resource_cache_file_access_cache const *)
-//{
-//    mangled_ppc("?find_cached_published_state_internal@c_tag_resource_address_cache@@AAAPAUs_published_resources_state@1@PBVc_tag_resource_cache_file_access_cache@@@Z");
-//};
-
-//public: class c_tag_resource_address_cache_control_interface * c_tag_resource_address_cache::get_controller_interface(void)
-//{
-//    mangled_ppc("?get_controller_interface@c_tag_resource_address_cache@@QAAPAVc_tag_resource_address_cache_control_interface@@XZ");
-//};
-
-//private: void c_tag_resource_address_cache_control_interface::initialize_for_new_map(class c_tag_resource_address_cache *)
-//{
-//    mangled_ppc("?initialize_for_new_map@c_tag_resource_address_cache_control_interface@@AAAXPAVc_tag_resource_address_cache@@@Z");
-//};
-
-//private: void c_tag_resource_address_cache_control_interface::dispose_from_old_map(void)
-//{
-//    mangled_ppc("?dispose_from_old_map@c_tag_resource_address_cache_control_interface@@AAAXXZ");
-//};
-
-//public: void c_tag_resource_address_cache_control_interface::publish_resource_address(long, unsigned __int64, void *)
-//{
-//    mangled_ppc("?publish_resource_address@c_tag_resource_address_cache_control_interface@@QAAXJ_KPAX@Z");
-//};
-
-//public: void c_tag_resource_address_cache_control_interface::staleify_resource_address(long)
-//{
-//    mangled_ppc("?staleify_resource_address@c_tag_resource_address_cache_control_interface@@QAAXJ@Z");
-//};
-
-//public: bool c_tag_resource_address_cache_control_interface::resource_address_published(long)
-//{
-//    mangled_ppc("?resource_address_published@c_tag_resource_address_cache_control_interface@@QAA_NJ@Z");
-//};
-
-//public: void c_tag_resource_address_cache_control_interface::clear_demanded_flags(void)
-//{
-//    mangled_ppc("?clear_demanded_flags@c_tag_resource_address_cache_control_interface@@QAAXXZ");
-//};
-
-//public: void c_tag_resource_address_cache_control_interface::mark_demanded_resource(long)
-//{
-//    mangled_ppc("?mark_demanded_resource@c_tag_resource_address_cache_control_interface@@QAAXJ@Z");
-//};
-
-//public: bool c_tag_resource_address_cache_control_interface::is_resource_demanded(long)
-//{
-//    mangled_ppc("?is_resource_demanded@c_tag_resource_address_cache_control_interface@@QAA_NJ@Z");
-//};
-
-//public: void c_tag_resource_address_cache_control_interface::mark_required_resource(long)
-//{
-//    mangled_ppc("?mark_required_resource@c_tag_resource_address_cache_control_interface@@QAAXJ@Z");
-//};
-
-//public: void c_tag_resource_address_cache_control_interface::mark_unrequired_resource(long)
-//{
-//    mangled_ppc("?mark_unrequired_resource@c_tag_resource_address_cache_control_interface@@QAAXJ@Z");
-//};
-
-//public: class c_wrapped_flags const & c_tag_resource_address_cache_control_interface::get_published_resource_flags(void)
-//{
-//    mangled_ppc("?get_published_resource_flags@c_tag_resource_address_cache_control_interface@@QAAABVc_wrapped_flags@@XZ");
-//};
-
-//public: struct c_tag_resource_address_cache::s_cached_resource_state * c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_wrapped_array_no_init@Us_cached_resource_state@c_tag_resource_address_cache@@@@QAAPAUs_cached_resource_state@c_tag_resource_address_cache@@XZ");
-//};
-
-//public: struct c_tag_resource_address_cache::s_cached_resource_state * c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state>::end(void)
-//{
-//    mangled_ppc("?end@?$c_wrapped_array_no_init@Us_cached_resource_state@c_tag_resource_address_cache@@@@QAAPAUs_cached_resource_state@c_tag_resource_address_cache@@XZ");
-//};
-
-//public: struct c_tag_resource_address_cache::s_cached_resource_state & c_array_operator_interface<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state>, struct c_tag_resource_address_cache::s_cached_resource_state>::operator[](long)
-//{
-//    mangled_ppc("??A?$c_array_operator_interface@V?$c_wrapped_array_no_init@Us_cached_resource_state@c_tag_resource_address_cache@@@@Us_cached_resource_state@c_tag_resource_address_cache@@@@QAAAAUs_cached_resource_state@c_tag_resource_address_cache@@J@Z");
-//};
-
-//public: void c_array_operator_interface<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state>, struct c_tag_resource_address_cache::s_cached_resource_state>::set_all(struct c_tag_resource_address_cache::s_cached_resource_state const &)
-//{
-//    mangled_ppc("?set_all@?$c_array_operator_interface@V?$c_wrapped_array_no_init@Us_cached_resource_state@c_tag_resource_address_cache@@@@Us_cached_resource_state@c_tag_resource_address_cache@@@@QAAXABUs_cached_resource_state@c_tag_resource_address_cache@@@Z");
-//};
-
-//public: long c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_wrapped_array_no_init@Us_published_resources_state@c_tag_resource_address_cache@@@@QBAJXZ");
-//};
-
-//public: struct c_tag_resource_address_cache::s_published_resources_state & c_array_operator_interface<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state>, struct c_tag_resource_address_cache::s_published_resources_state>::operator[](long)
-//{
-//    mangled_ppc("??A?$c_array_operator_interface@V?$c_wrapped_array_no_init@Us_published_resources_state@c_tag_resource_address_cache@@@@Us_published_resources_state@c_tag_resource_address_cache@@@@QAAAAUs_published_resources_state@c_tag_resource_address_cache@@J@Z");
-//};
-
-//public: struct c_tag_resource_address_cache::s_published_resources_state const & c_array_operator_interface<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state>, struct c_tag_resource_address_cache::s_published_resources_state>::operator[](long) const
-//{
-//    mangled_ppc("??A?$c_array_operator_interface@V?$c_wrapped_array_no_init@Us_published_resources_state@c_tag_resource_address_cache@@@@Us_published_resources_state@c_tag_resource_address_cache@@@@QBAABUs_published_resources_state@c_tag_resource_address_cache@@J@Z");
-//};
-
-//public: struct c_tag_resource_address_cache::s_published_resources_state * c_array_operator_interface<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state>, struct c_tag_resource_address_cache::s_published_resources_state>::get_element(long)
-//{
-//    mangled_ppc("?get_element@?$c_array_operator_interface@V?$c_wrapped_array_no_init@Us_published_resources_state@c_tag_resource_address_cache@@@@Us_published_resources_state@c_tag_resource_address_cache@@@@QAAPAUs_published_resources_state@c_tag_resource_address_cache@@J@Z");
-//};
-
-//public: struct c_tag_resource_address_cache::s_cached_resource_state * c_array_operator_interface<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state>, struct c_tag_resource_address_cache::s_cached_resource_state>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_array_operator_interface@V?$c_wrapped_array_no_init@Us_cached_resource_state@c_tag_resource_address_cache@@@@Us_cached_resource_state@c_tag_resource_address_cache@@@@QAAPAUs_cached_resource_state@c_tag_resource_address_cache@@XZ");
-//};
-
-//public: struct c_tag_resource_address_cache::s_cached_resource_state * c_array_operator_interface<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state>, struct c_tag_resource_address_cache::s_cached_resource_state>::end(void)
-//{
-//    mangled_ppc("?end@?$c_array_operator_interface@V?$c_wrapped_array_no_init@Us_cached_resource_state@c_tag_resource_address_cache@@@@Us_cached_resource_state@c_tag_resource_address_cache@@@@QAAPAUs_cached_resource_state@c_tag_resource_address_cache@@XZ");
-//};
-
-//public: bool c_array_operator_interface<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state>, struct c_tag_resource_address_cache::s_cached_resource_state>::valid_index(long) const
-//{
-//    mangled_ppc("?valid_index@?$c_array_operator_interface@V?$c_wrapped_array_no_init@Us_cached_resource_state@c_tag_resource_address_cache@@@@Us_cached_resource_state@c_tag_resource_address_cache@@@@QBA_NJ@Z");
-//};
-
-//public: class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state> * c_recursive_template_pattern<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state> >::get_super_class(void)
-//{
-//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_wrapped_array_no_init@Us_cached_resource_state@c_tag_resource_address_cache@@@@@@QAAPAV?$c_wrapped_array_no_init@Us_cached_resource_state@c_tag_resource_address_cache@@@@XZ");
-//};
-
-//public: struct c_tag_resource_address_cache::s_published_resources_state * c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_wrapped_array_no_init@Us_published_resources_state@c_tag_resource_address_cache@@@@QAAPAUs_published_resources_state@c_tag_resource_address_cache@@XZ");
-//};
-
-//public: struct c_tag_resource_address_cache::s_published_resources_state const * c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$c_wrapped_array_no_init@Us_published_resources_state@c_tag_resource_address_cache@@@@QBAPBUs_published_resources_state@c_tag_resource_address_cache@@XZ");
-//};
-
-//public: struct c_tag_resource_address_cache::s_published_resources_state * c_array_operator_interface<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state>, struct c_tag_resource_address_cache::s_published_resources_state>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_array_operator_interface@V?$c_wrapped_array_no_init@Us_published_resources_state@c_tag_resource_address_cache@@@@Us_published_resources_state@c_tag_resource_address_cache@@@@QAAPAUs_published_resources_state@c_tag_resource_address_cache@@XZ");
-//};
-
-//public: bool c_array_operator_interface<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state>, struct c_tag_resource_address_cache::s_published_resources_state>::valid_index(long) const
-//{
-//    mangled_ppc("?valid_index@?$c_array_operator_interface@V?$c_wrapped_array_no_init@Us_published_resources_state@c_tag_resource_address_cache@@@@Us_published_resources_state@c_tag_resource_address_cache@@@@QBA_NJ@Z");
-//};
-
-//public: class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state> * c_recursive_template_pattern<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state> >::get_super_class(void)
-//{
-//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_wrapped_array_no_init@Us_published_resources_state@c_tag_resource_address_cache@@@@@@QAAPAV?$c_wrapped_array_no_init@Us_published_resources_state@c_tag_resource_address_cache@@@@XZ");
-//};
-
-//public: class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state> const * c_recursive_template_pattern<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state> >::get_super_class(void) const
-//{
-//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_wrapped_array_no_init@Us_published_resources_state@c_tag_resource_address_cache@@@@@@QBAPBV?$c_wrapped_array_no_init@Us_published_resources_state@c_tag_resource_address_cache@@@@XZ");
-//};
-
-//public: long c_array_operator_interface<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state>, struct c_tag_resource_address_cache::s_cached_resource_state>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_array_operator_interface@V?$c_wrapped_array_no_init@Us_cached_resource_state@c_tag_resource_address_cache@@@@Us_cached_resource_state@c_tag_resource_address_cache@@@@QBAJXZ");
-//};
-
-//public: long c_array_operator_interface<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_published_resources_state>, struct c_tag_resource_address_cache::s_published_resources_state>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_array_operator_interface@V?$c_wrapped_array_no_init@Us_published_resources_state@c_tag_resource_address_cache@@@@Us_published_resources_state@c_tag_resource_address_cache@@@@QBAJXZ");
-//};
-
-//public: long c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_wrapped_array_no_init@Us_cached_resource_state@c_tag_resource_address_cache@@@@QBAJXZ");
-//};
-
-//public: class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state> const * c_recursive_template_pattern<class c_wrapped_array_no_init<struct c_tag_resource_address_cache::s_cached_resource_state> >::get_super_class(void) const
-//{
-//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_wrapped_array_no_init@Us_cached_resource_state@c_tag_resource_address_cache@@@@@@QBAPBV?$c_wrapped_array_no_init@Us_cached_resource_state@c_tag_resource_address_cache@@@@XZ");
-//};
-
-//struct s_allocation_description_holder make_allocation_description<struct c_tag_resource_address_cache::s_cached_resource_state>(class c_wrapped_array<struct c_tag_resource_address_cache::s_cached_resource_state> &, unsigned long)
-//{
-//    mangled_ppc("??$make_allocation_description@Us_cached_resource_state@c_tag_resource_address_cache@@@@YA?AUs_allocation_description_holder@@AAV?$c_wrapped_array@Us_cached_resource_state@c_tag_resource_address_cache@@@@K@Z");
-//};
-
-//struct s_allocation_description_holder make_allocation_description<struct c_tag_resource_address_cache::s_published_resources_state>(class c_wrapped_array<struct c_tag_resource_address_cache::s_published_resources_state> &, unsigned long)
-//{
-//    mangled_ppc("??$make_allocation_description@Us_published_resources_state@c_tag_resource_address_cache@@@@YA?AUs_allocation_description_holder@@AAV?$c_wrapped_array@Us_published_resources_state@c_tag_resource_address_cache@@@@K@Z");
-//};
-
-//void std::fill<struct c_tag_resource_address_cache::s_cached_resource_state *, struct c_tag_resource_address_cache::s_cached_resource_state>(struct c_tag_resource_address_cache::s_cached_resource_state *, struct c_tag_resource_address_cache::s_cached_resource_state *, struct c_tag_resource_address_cache::s_cached_resource_state const &)
-//{
-//    mangled_ppc("??$fill@PAUs_cached_resource_state@c_tag_resource_address_cache@@U12@@std@@YAXPAUs_cached_resource_state@c_tag_resource_address_cache@@0ABU12@@Z");
-//};
-
-//public: c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_cached_resource_state>::c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_cached_resource_state>(class c_wrapped_array<struct c_tag_resource_address_cache::s_cached_resource_state> &, unsigned long)
-//{
-//    mangled_ppc("??0?$c_wrapped_array_allocation_description@Us_cached_resource_state@c_tag_resource_address_cache@@@@QAA@AAV?$c_wrapped_array@Us_cached_resource_state@c_tag_resource_address_cache@@@@K@Z");
-//};
-
-//public: virtual unsigned long c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_cached_resource_state>::get_unaligned_size(void) const
-//{
-//    mangled_ppc("?get_unaligned_size@?$c_wrapped_array_allocation_description@Us_cached_resource_state@c_tag_resource_address_cache@@@@UBAKXZ");
-//};
-
-//public: virtual unsigned long c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_cached_resource_state>::get_alignment_bits(void) const
-//{
-//    mangled_ppc("?get_alignment_bits@?$c_wrapped_array_allocation_description@Us_cached_resource_state@c_tag_resource_address_cache@@@@UBAKXZ");
-//};
-
-//public: virtual void c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_cached_resource_state>::assign_storage(class c_raw_storage_buffer_iterator &) const
-//{
-//    mangled_ppc("?assign_storage@?$c_wrapped_array_allocation_description@Us_cached_resource_state@c_tag_resource_address_cache@@@@UBAXAAVc_raw_storage_buffer_iterator@@@Z");
-//};
-
-//public: c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_published_resources_state>::c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_published_resources_state>(class c_wrapped_array<struct c_tag_resource_address_cache::s_published_resources_state> &, unsigned long)
-//{
-//    mangled_ppc("??0?$c_wrapped_array_allocation_description@Us_published_resources_state@c_tag_resource_address_cache@@@@QAA@AAV?$c_wrapped_array@Us_published_resources_state@c_tag_resource_address_cache@@@@K@Z");
-//};
-
-//public: virtual unsigned long c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_published_resources_state>::get_unaligned_size(void) const
-//{
-//    mangled_ppc("?get_unaligned_size@?$c_wrapped_array_allocation_description@Us_published_resources_state@c_tag_resource_address_cache@@@@UBAKXZ");
-//};
-
-//public: virtual unsigned long c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_published_resources_state>::get_alignment_bits(void) const
-//{
-//    mangled_ppc("?get_alignment_bits@?$c_wrapped_array_allocation_description@Us_published_resources_state@c_tag_resource_address_cache@@@@UBAKXZ");
-//};
-
-//public: virtual void c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_published_resources_state>::assign_storage(class c_raw_storage_buffer_iterator &) const
-//{
-//    mangled_ppc("?assign_storage@?$c_wrapped_array_allocation_description@Us_published_resources_state@c_tag_resource_address_cache@@@@UBAXAAVc_raw_storage_buffer_iterator@@@Z");
-//};
-
-//struct s_allocation_description_holder make_into_description_holder<class c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_cached_resource_state> >(class c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_cached_resource_state>)
-//{
-//    mangled_ppc("??$make_into_description_holder@V?$c_wrapped_array_allocation_description@Us_cached_resource_state@c_tag_resource_address_cache@@@@@@YA?AUs_allocation_description_holder@@V?$c_wrapped_array_allocation_description@Us_cached_resource_state@c_tag_resource_address_cache@@@@@Z");
-//};
-
-//struct s_allocation_description_holder make_into_description_holder<class c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_published_resources_state> >(class c_wrapped_array_allocation_description<struct c_tag_resource_address_cache::s_published_resources_state>)
-//{
-//    mangled_ppc("??$make_into_description_holder@V?$c_wrapped_array_allocation_description@Us_published_resources_state@c_tag_resource_address_cache@@@@@@YA?AUs_allocation_description_holder@@V?$c_wrapped_array_allocation_description@Us_published_resources_state@c_tag_resource_address_cache@@@@@Z");
-//};
-
-//struct c_tag_resource_address_cache::s_cached_resource_state * std::_Checked_base<struct c_tag_resource_address_cache::s_cached_resource_state *>(struct c_tag_resource_address_cache::s_cached_resource_state *&)
-//{
-//    mangled_ppc("??$_Checked_base@PAUs_cached_resource_state@c_tag_resource_address_cache@@@std@@YAPAUs_cached_resource_state@c_tag_resource_address_cache@@AAPAU12@@Z");
-//};
-
-//void std::_Fill<struct c_tag_resource_address_cache::s_cached_resource_state *, struct c_tag_resource_address_cache::s_cached_resource_state>(struct c_tag_resource_address_cache::s_cached_resource_state *, struct c_tag_resource_address_cache::s_cached_resource_state *, struct c_tag_resource_address_cache::s_cached_resource_state const &)
-//{
-//    mangled_ppc("??$_Fill@PAUs_cached_resource_state@c_tag_resource_address_cache@@U12@@std@@YAXPAUs_cached_resource_state@c_tag_resource_address_cache@@0ABU12@@Z");
-//};
-
-//unsigned long get_total_unaligned_raw_size<struct c_tag_resource_address_cache::s_cached_resource_state>(long)
-//{
-//    mangled_ppc("??$get_total_unaligned_raw_size@Us_cached_resource_state@c_tag_resource_address_cache@@@@YAKJ@Z");
-//};
-
-//public: void c_raw_storage_buffer_iterator::set_wrapped_array<class c_wrapped_array, struct c_tag_resource_address_cache::s_cached_resource_state>(class c_wrapped_array<struct c_tag_resource_address_cache::s_cached_resource_state> &, long)
-//{
-//    mangled_ppc("??$set_wrapped_array@Vc_wrapped_array@@Us_cached_resource_state@c_tag_resource_address_cache@@@c_raw_storage_buffer_iterator@@QAAXAAV?$c_wrapped_array@Us_cached_resource_state@c_tag_resource_address_cache@@@@J@Z");
-//};
-
-//unsigned long get_total_unaligned_raw_size<struct c_tag_resource_address_cache::s_published_resources_state>(long)
-//{
-//    mangled_ppc("??$get_total_unaligned_raw_size@Us_published_resources_state@c_tag_resource_address_cache@@@@YAKJ@Z");
-//};
-
-//public: void c_raw_storage_buffer_iterator::set_wrapped_array<class c_wrapped_array, struct c_tag_resource_address_cache::s_published_resources_state>(class c_wrapped_array<struct c_tag_resource_address_cache::s_published_resources_state> &, long)
-//{
-//    mangled_ppc("??$set_wrapped_array@Vc_wrapped_array@@Us_published_resources_state@c_tag_resource_address_cache@@@c_raw_storage_buffer_iterator@@QAAXAAV?$c_wrapped_array@Us_published_resources_state@c_tag_resource_address_cache@@@@J@Z");
-//};
-
-//struct c_tag_resource_address_cache::s_cached_resource_state * std::_Checked_base<struct c_tag_resource_address_cache::s_cached_resource_state *>(struct c_tag_resource_address_cache::s_cached_resource_state *&, struct std::_Unchanged_checked_iterator_base_type_tag)
-//{
-//    mangled_ppc("??$_Checked_base@PAUs_cached_resource_state@c_tag_resource_address_cache@@@std@@YAPAUs_cached_resource_state@c_tag_resource_address_cache@@AAPAU12@U_Unchanged_checked_iterator_base_type_tag@0@@Z");
-//};
-
-//void std::_Debug_range<struct c_tag_resource_address_cache::s_cached_resource_state *>(struct c_tag_resource_address_cache::s_cached_resource_state *, struct c_tag_resource_address_cache::s_cached_resource_state *, wchar_t const *, unsigned int)
-//{
-//    mangled_ppc("??$_Debug_range@PAUs_cached_resource_state@c_tag_resource_address_cache@@@std@@YAXPAUs_cached_resource_state@c_tag_resource_address_cache@@0PB_WI@Z");
-//};
-
-//public: struct c_tag_resource_address_cache::s_cached_resource_state * c_raw_storage_buffer_iterator::get_array_elements<struct c_tag_resource_address_cache::s_cached_resource_state>(long)
-//{
-//    mangled_ppc("??$get_array_elements@Us_cached_resource_state@c_tag_resource_address_cache@@@c_raw_storage_buffer_iterator@@QAAPAUs_cached_resource_state@c_tag_resource_address_cache@@J@Z");
-//};
-
-//public: struct c_tag_resource_address_cache::s_published_resources_state * c_raw_storage_buffer_iterator::get_array_elements<struct c_tag_resource_address_cache::s_published_resources_state>(long)
-//{
-//    mangled_ppc("??$get_array_elements@Us_published_resources_state@c_tag_resource_address_cache@@@c_raw_storage_buffer_iterator@@QAAPAUs_published_resources_state@c_tag_resource_address_cache@@J@Z");
-//};
-
-//struct std::random_access_iterator_tag std::_Iter_cat<struct c_tag_resource_address_cache::s_cached_resource_state *>(struct c_tag_resource_address_cache::s_cached_resource_state *const &)
-//{
-//    mangled_ppc("??$_Iter_cat@PAUs_cached_resource_state@c_tag_resource_address_cache@@@std@@YA?AUrandom_access_iterator_tag@0@ABQAUs_cached_resource_state@c_tag_resource_address_cache@@@Z");
-//};
-
-//void std::_Debug_range2<struct c_tag_resource_address_cache::s_cached_resource_state *>(struct c_tag_resource_address_cache::s_cached_resource_state *, struct c_tag_resource_address_cache::s_cached_resource_state *, wchar_t const *, unsigned int, struct std::random_access_iterator_tag)
-//{
-//    mangled_ppc("??$_Debug_range2@PAUs_cached_resource_state@c_tag_resource_address_cache@@@std@@YAXPAUs_cached_resource_state@c_tag_resource_address_cache@@0PB_WIUrandom_access_iterator_tag@0@@Z");
-//};
-
-//void std::_Debug_pointer<struct c_tag_resource_address_cache::s_cached_resource_state>(struct c_tag_resource_address_cache::s_cached_resource_state *, wchar_t const *, unsigned int)
-//{
-//    mangled_ppc("??$_Debug_pointer@Us_cached_resource_state@c_tag_resource_address_cache@@@std@@YAXPAUs_cached_resource_state@c_tag_resource_address_cache@@PB_WI@Z");
-//};
-
+#include "omaha\cseries\cseries.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\cseries\cseries_strings.h"
+#include "omaha\memory\contiguous_allocation.h"
+#include "omaha\memory\wrapped_arrays.h"
+#include "omaha\tag_files\tag_field_locator.h"
+#include "omaha\tag_files\tag_resource_cache_access_cache.h"
+#include "omaha\tag_files\tag_resource_cache_external_access.h"
+#include "foundation\baselib\memory\allocation_interface.h"
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\tag_files\\tag_resource_cache_address_cache.cpp"
+
+void c_tag_resource_address_cache::allocate_storage(
+	unsigned long external_resource_count,
+	unsigned long internal_resource_count,
+	unsigned long published_cache_count,
+	c_allocation_interface * allocator)
+{
+	unsigned long external_flag_count = external_resource_count * 2;
+	unsigned long req_count = internal_resource_count + 1;
+	m_allocator = allocator;
+	c_basic_buffer<void> optional_bits_buffer;
+	c_basic_buffer<void> required_flags_buffer;
+	s_allocation_description_holder descriptions[8] =
+	{
+		make_allocation_description(m_cached_access_datums, external_resource_count),
+		make_allocation_description(m_cached_published_snapshots, external_flag_count),
+		make_allocation_description(m_published_resources, published_cache_count),
+		make_allocation_description(optional_bits_buffer, external_flag_count * (published_cache_count * 2), 2),
+		make_allocation_description(required_flags_buffer, internal_resource_count * published_cache_count, 2),
+		make_allocation_description(m_ready_flags, external_flag_count),
+		make_allocation_description(m_required_flags, external_flag_count),
+		make_allocation_description(m_demanded_flags, external_resource_count),
+	};
+	bool allocation_success = allocate_list_contiguous(
+		__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__,
+		59,
+		allocator,
+		descriptions,
+		"tag resource address cache",
+		&m_allocation_base,
+		NULL);
+	assert_tag_debug_untracked_jul_11_2011(60, allocation_success);
+	unsigned long optional_dword_stride = ((external_flag_count + 31) >> 5) * 4;
+	unsigned long internal_stride = ((req_count + 31) >> 5) * 4;
+	for (long cache_index = 0; static_cast<unsigned long>(cache_index) < published_cache_count; cache_index++)
+	{
+		m_published_resources[cache_index].access_cache = NULL;
+		m_published_resources[cache_index].active = false;
+		m_published_resources[cache_index].published_flags.set_bits(c_basic_buffer<void>(optional_bits_buffer, (cache_index * 2) * optional_dword_stride, optional_dword_stride), external_flag_count);
+		m_published_resources[cache_index].ready_flags.set_bits(c_basic_buffer<void>(optional_bits_buffer, (cache_index * 2 + 1) * optional_dword_stride, optional_dword_stride), external_flag_count);
+		m_published_resources[cache_index].required_flags.set_bits(c_basic_buffer<void>(required_flags_buffer, internal_stride * cache_index, internal_stride), req_count);
+	}
+}
+
+void c_tag_resource_address_cache::initialize_for_new_map(
+	unsigned long external_resource_count,
+	unsigned long internal_resource_count,
+	unsigned long published_cache_count,
+	c_allocation_interface * allocator)
+{
+	m_ready_flags.clear();
+	m_required_flags.clear();
+	m_demanded_flags.clear();
+	s_cached_resource_state default_state = { NONE, NULL, NULL };
+	m_cached_access_datums.set_all(default_state);
+	unsigned __int64 empty_snapshot = static_cast<unsigned __int64>(-1);
+	m_cached_published_snapshots.set_all(empty_snapshot);
+	m_control_interface.initialize_for_new_map(this);
+}
+
+void c_tag_resource_address_cache::free_storage(void)
+{
+	m_cached_access_datums.set_elements(NULL, 0);
+	m_published_resources.set_elements(NULL, 0);
+	m_ready_flags.set_bits(NULL, 0);
+	m_demanded_flags.set_bits(NULL, 0);
+	m_allocator->deallocate(m_allocation_base, __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 107);
+	m_allocation_base = NULL;
+}
+
+void c_tag_resource_address_cache::dispose_from_old_map(void)
+{
+	m_control_interface.dispose_from_old_map();
+}
+
+void c_tag_resource_address_cache::initialize_resource_address(long resource_handle, void * resource_address)
+{
+	long external_resource_handle = tag_resource_cache_handle_get_external_handle(resource_handle);
+	long external_absolute_index = external_resource_handle & 0xFFFF;
+	if (tag_resource_cache_handle_is_optional(resource_handle))
+	{
+		assert_tag_debug_untracked_jul_11_2011(132, m_cached_access_datums[external_absolute_index].optional_address==NULL);
+		m_cached_access_datums[external_absolute_index].optional_address = resource_address;
+	}
+	else
+	{
+		assert_tag_debug_untracked_jul_11_2011(137, m_cached_access_datums[external_absolute_index].required_address==NULL);
+		m_cached_access_datums[external_absolute_index].required_address = resource_address;
+	}
+	m_cached_access_datums[external_absolute_index].external_handle = external_resource_handle;
+}
+
+void c_tag_resource_address_cache::dispose_resource_address(long resource_handle, void const * resource_address)
+{
+	long external_resource_handle = tag_resource_cache_handle_get_external_handle(resource_handle);
+	long external_absolute_index = external_resource_handle & 0xFFFF;
+	assert_tag_debug_untracked_jul_11_2011(153, external_resource_handle==m_cached_access_datums[external_absolute_index].external_handle);
+	assert_tag_debug_untracked_jul_11_2011(154, !is_resource_address_ready(resource_handle));
+	assert_tag_debug_untracked_jul_11_2011(155, !is_resource_address_locked(resource_handle));
+	if (tag_resource_cache_handle_is_optional(resource_handle))
+	{
+		assert_tag_debug_untracked_jul_11_2011(159, m_cached_access_datums[external_absolute_index].optional_address==resource_address);
+		m_cached_access_datums[external_absolute_index].optional_address = NULL;
+	}
+	else
+	{
+		assert_tag_debug_untracked_jul_11_2011(164, m_cached_access_datums[external_absolute_index].required_address==resource_address);
+		m_cached_access_datums[external_absolute_index].required_address = NULL;
+	}
+	mark_unrequired_resource(resource_handle);
+}
+
+union u_resource_snapshot
+{
+	unsigned __int64 raw;
+	struct
+	{
+		unsigned __int64 high_bits : 34;
+		unsigned __int64 resource_index : 15;
+		unsigned __int64 truncated_resource_salt : 15;
+	} exploded_state;
+};
+
+void c_tag_resource_address_cache::activate_resource_address(long resource_handle, unsigned __int64 resource_snapshot, void const * address)
+{
+	long external_resource_handle = tag_resource_cache_handle_get_external_handle(resource_handle);
+	long external_absolute_index = external_resource_handle & 0xFFFF;
+	long internal_absolute_index = resource_handle & 0xFFFF;
+	if (tag_resource_cache_handle_is_optional(resource_handle))
+	{
+		assert_tag_debug_untracked_jul_11_2011(184, m_cached_access_datums[external_absolute_index].optional_address==address);
+	}
+	else
+	{
+		assert_tag_debug_untracked_jul_11_2011(188, m_cached_access_datums[external_absolute_index].required_address==address);
+	}
+	{
+		u_resource_snapshot verify_snapshot;
+		verify_snapshot.raw = resource_snapshot;
+		assert_tag_debug_untracked_jul_11_2011(194, verify_snapshot.exploded_state.resource_index==external_absolute_index);
+		unsigned short external_resource_identifier = static_cast<unsigned short>(external_resource_handle >> 16);
+		assert_tag_debug_untracked_jul_11_2011(196, (verify_snapshot.exploded_state.truncated_resource_salt&external_resource_identifier)==verify_snapshot.exploded_state.truncated_resource_salt);
+	}
+	assert_tag_debug_untracked_jul_11_2011(200, m_cached_access_datums[external_absolute_index].external_handle==external_resource_handle);
+	m_ready_flags.set(internal_absolute_index, true);
+	m_cached_published_snapshots[internal_absolute_index] = resource_snapshot;
+	assert_tag_debug_untracked_jul_11_2011(203, is_resource_address_ready(resource_handle));
+}
+
+void c_tag_resource_address_cache::staleify_resource_address(long resource_handle)
+{
+	long external_resource_handle = tag_resource_cache_handle_get_external_handle(resource_handle);
+	long external_absolute_index = external_resource_handle & 0xFFFF;
+	long internal_absolute_index = resource_handle & 0xFFFF;
+	assert_tag_debug_untracked_jul_11_2011(215, m_cached_access_datums[external_absolute_index].external_handle==external_resource_handle);
+	m_ready_flags.set(internal_absolute_index, false);
+	m_cached_published_snapshots[internal_absolute_index] = static_cast<unsigned __int64>(-1);
+	assert_tag_debug_untracked_jul_11_2011(218, !is_resource_address_ready(resource_handle));
+}
+
+bool c_tag_resource_address_cache::any_unlocked_resources_possibly_published(void) const
+{
+	long active_count = 0;
+	for (long index = 0; index < m_published_resources.count(); index++)
+	{
+		if (m_published_resources[index].active)
+		{
+			active_count++;
+		}
+	}
+	return active_count > 1;
+}
+
+bool c_tag_resource_address_cache::is_block_published(long resource_handle) const
+{
+	return is_block_index_locked(resource_handle);
+}
+
+bool c_tag_resource_address_cache::is_resource_published(long resource_handle) const
+{
+	return is_resource_address_locked(resource_handle);
+}
+
+c_wrapped_flags const & c_tag_resource_address_cache::get_available_resource_flags(void) const
+{
+	return m_ready_flags;
+}
+
+bool c_tag_resource_address_cache::is_resource_address_ready(long resource_handle) const
+{
+	long internal_absolute_index = resource_handle & 0xFFFF;
+	return m_ready_flags.test(internal_absolute_index);
+}
+
+bool c_tag_resource_address_cache::is_block_index_locked(long resource_handle) const
+{
+	bool locked = false;
+	long external_absolute_index = resource_handle & 0xFFFF;
+	for (long index = 0; !locked && index < m_published_resources.count(); index++)
+	{
+		locked = m_published_resources[index].active && m_published_resources[index].required_flags.test(external_absolute_index);
+	}
+	return locked;
+}
+
+bool c_tag_resource_address_cache::is_resource_address_locked(long resource_handle) const
+{
+	bool locked = false;
+	long internal_absolute_index = resource_handle & 0xFFFF;
+	for (long index = 0; !locked && index < m_published_resources.count(); index++)
+	{
+		locked = m_published_resources[index].active && m_published_resources[index].published_flags.test(internal_absolute_index);
+	}
+	return locked;
+}
+
+void c_tag_resource_address_cache::mark_required_resource(long internal_resource_handle)
+{
+	assert_tag_debug_untracked_jul_11_2011(300, !tag_resource_cache_handle_is_optional(internal_resource_handle));
+	m_required_flags.set(internal_resource_handle & 0xFFFF, true);
+}
+
+void c_tag_resource_address_cache::mark_unrequired_resource(long internal_resource_handle)
+{
+	m_required_flags.set(internal_resource_handle & 0xFFFF, false);
+}
+
+void c_tag_resource_address_cache::clear_demanded_flags(void)
+{
+	m_demanded_flags.clear();
+}
+
+void c_tag_resource_address_cache::mark_demanded_resource(long resource_handle)
+{
+	m_demanded_flags.set(resource_handle & 0xFFFF, true);
+}
+
+bool c_tag_resource_address_cache::is_external_resource_demanded(long resource_handle) const
+{
+	return m_demanded_flags.test(resource_handle & 0xFFFF);
+}
+
+void c_tag_resource_address_cache::populate_access_cache(
+	c_tag_resource_cache_file_access_cache * access_cache,
+	bool optional_resources)
+{
+	access_cache->clear();
+	s_published_resources_state * cached_state = find_or_add_cached_published_state(access_cache);
+	cached_state->active = true;
+	cached_state->published_flags.clear();
+	cached_state->ready_flags.clear();
+	cached_state->required_flags.clear();
+	for (s_cached_resource_state * cursor = m_cached_access_datums.begin(), * last = m_cached_access_datums.end(); cursor < last; cursor++)
+	{
+		if (cursor->external_handle != NONE)
+		{
+			long external_resource_handle = cursor->external_handle;
+			long optional_internal_handle = tag_resource_cache_make_internal_handle(cursor->external_handle, true);
+			long required_resource_handle = tag_resource_cache_make_internal_handle(cursor->external_handle, false);
+			bool optional_state_ready = is_resource_address_ready(optional_internal_handle);
+			if (optional_resources || !optional_state_ready)
+			{
+				if (is_resource_address_ready(required_resource_handle))
+				{
+					long required_index = required_resource_handle & 0xFFFF;
+					cached_state->ready_flags.set(required_index, true);
+					cached_state->published_flags.set(required_index, true);
+					access_cache->set_resource(cursor->external_handle, m_cached_published_snapshots[required_index], const_cast<void *>(cursor->required_address));
+				}
+			}
+			else
+			{
+				long required_index = required_resource_handle & 0xFFFF;
+				long opt_index = optional_internal_handle & 0xFFFF;
+				cached_state->ready_flags.set(required_index, true);
+				cached_state->published_flags.set(required_index, true);
+				cached_state->published_flags.set(opt_index, true);
+				access_cache->set_resource(cursor->external_handle, m_cached_published_snapshots[opt_index], const_cast<void *>(cursor->optional_address));
+			}
+			if (optional_state_ready)
+			{
+				access_cache->set_resource_flag(external_resource_handle, _tag_resource_access_state_unknown0);
+			}
+			if (is_external_resource_demanded(external_resource_handle))
+			{
+				access_cache->set_resource_flag(external_resource_handle, _tag_resource_access_state_unknown1);
+			}
+		}
+	}
+}
+
+void c_tag_resource_address_cache::verify_all_required_resources_are_available(c_tag_resource_cache_file_access_cache const * access_cache)
+{
+	s_published_resources_state * resources_state = find_cached_published_state(access_cache);
+	assert_tag_debug_untracked_jul_11_2011(403, resources_state->active);
+	if (!bit_vector_is_subset_of(m_required_flags, m_ready_flags))
+	{
+		for (long absolute_resource_index = 0; absolute_resource_index < m_required_flags.bit_count(); absolute_resource_index++)
+		{
+			if (m_required_flags.test(absolute_resource_index) && !m_ready_flags.test(absolute_resource_index))
+			{
+				vassert_tag_debug_untracked_jul_11_2011(410, false, c_string_builder("absolute_resource_index is %d", absolute_resource_index));
+			}
+		}
+	}
+	if (!bit_vector_is_subset_of(m_required_flags, resources_state->ready_flags))
+	{
+		for (long absolute_resource_index = 0; absolute_resource_index < m_required_flags.bit_count(); absolute_resource_index++)
+		{
+			if (m_required_flags.test(absolute_resource_index) && !resources_state->ready_flags.test(absolute_resource_index))
+			{
+				long dummy = 0;
+				dummy = dummy;
+			}
+		}
+		halt_tag_debug_untracked_jul_11_2011(426, "asdf");
+	}
+}
+
+void c_tag_resource_address_cache::purge_access_cache(c_tag_resource_cache_file_access_cache const * access_cache)
+{
+	s_published_resources_state * resources_state = find_cached_published_state(access_cache);
+	resources_state->active = false;
+}
+
+c_tag_resource_address_cache::s_published_resources_state * c_tag_resource_address_cache::find_or_add_cached_published_state(c_tag_resource_cache_file_access_cache const * access_cache)
+{
+	s_published_resources_state * resources_state = find_cached_published_state_internal(access_cache);
+	if (resources_state == NULL)
+	{
+		resources_state = find_cached_published_state_internal(NULL);
+		assert_tag_debug_untracked_jul_11_2011(449, resources_state);
+		resources_state->access_cache = access_cache;
+		assert_tag_debug_untracked_jul_11_2011(452, resources_state==find_cached_published_state_internal(access_cache));
+	}
+	return resources_state;
+}
+
+c_tag_resource_address_cache::s_published_resources_state * c_tag_resource_address_cache::find_cached_published_state(c_tag_resource_cache_file_access_cache const * access_cache)
+{
+	s_published_resources_state * resources_state = find_cached_published_state_internal(access_cache);
+	assert_tag_debug_untracked_jul_11_2011(462, resources_state);
+	return resources_state;
+}
+
+c_tag_resource_address_cache::s_published_resources_state * c_tag_resource_address_cache::find_cached_published_state_internal(c_tag_resource_cache_file_access_cache const * access_cache)
+{
+	s_published_resources_state * result = NULL;
+	for (long index = 0; index < m_published_resources.count(); index++)
+	{
+		s_published_resources_state * candidate = m_published_resources.get_element(index);
+		if (candidate->access_cache == access_cache)
+		{
+			result = candidate;
+			break;
+		}
+	}
+	return result;
+}
+
+c_tag_resource_address_cache_control_interface * c_tag_resource_address_cache::get_controller_interface(void)
+{
+	return &m_control_interface;
+}
+
+void c_tag_resource_address_cache_control_interface::initialize_for_new_map(c_tag_resource_address_cache * address_cache)
+{
+	m_address_cache = address_cache;
+}
+
+void c_tag_resource_address_cache_control_interface::dispose_from_old_map(void)
+{
+	m_address_cache = NULL;
+}
+
+void c_tag_resource_address_cache_control_interface::publish_resource_address(long resource_handle, unsigned __int64 resource_snapshot, void * address)
+{
+	assert_tag_debug_untracked_jul_11_2011(509, m_address_cache);
+	m_address_cache->activate_resource_address(resource_handle, resource_snapshot, address);
+}
+
+void c_tag_resource_address_cache_control_interface::staleify_resource_address(long resource_handle)
+{
+	assert_tag_debug_untracked_jul_11_2011(518, m_address_cache);
+	m_address_cache->staleify_resource_address(resource_handle);
+}
+
+bool c_tag_resource_address_cache_control_interface::resource_address_published(long resource_handle)
+{
+	assert_tag_debug_untracked_jul_11_2011(527, m_address_cache);
+	return m_address_cache->is_resource_address_ready(resource_handle);
+}
+
+void c_tag_resource_address_cache_control_interface::clear_demanded_flags(void)
+{
+	assert_tag_debug_untracked_jul_11_2011(534, m_address_cache);
+	m_address_cache->clear_demanded_flags();
+}
+
+void c_tag_resource_address_cache_control_interface::mark_demanded_resource(long resource_handle)
+{
+	assert_tag_debug_untracked_jul_11_2011(542, m_address_cache);
+	m_address_cache->mark_demanded_resource(resource_handle);
+}
+
+bool c_tag_resource_address_cache_control_interface::is_resource_demanded(long resource_handle)
+{
+	assert_tag_debug_untracked_jul_11_2011(550, m_address_cache);
+	return m_address_cache->is_external_resource_demanded(resource_handle);
+}
+
+void c_tag_resource_address_cache_control_interface::mark_required_resource(long resource_handle)
+{
+	assert_tag_debug_untracked_jul_11_2011(557, m_address_cache);
+	m_address_cache->mark_required_resource(resource_handle);
+}
+
+void c_tag_resource_address_cache_control_interface::mark_unrequired_resource(long resource_handle)
+{
+	assert_tag_debug_untracked_jul_11_2011(565, m_address_cache);
+	m_address_cache->mark_unrequired_resource(resource_handle);
+}
+
+c_wrapped_flags const & c_tag_resource_address_cache_control_interface::get_published_resource_flags(void)
+{
+	assert_tag_debug_untracked_jul_11_2011(573, m_address_cache);
+	return m_address_cache->get_available_resource_flags();
+}
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
