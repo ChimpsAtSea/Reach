@@ -1,348 +1,434 @@
 /* ---------- headers */
 
 #include "omaha\cache\restricted_memory_regions.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\cseries\cseries.h"
 
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\cache\\restricted_memory_regions.cpp"
 
 /* ---------- globals */
 
+c_restricted_memory g_restricted_regions[k_total_restricted_memory_regions];
+char const * g_restricted_region_names[k_total_restricted_memory_regions] =
+{
+    "game_state_header_region",
+    "game_state_update_region",
+    "game_state_audio_region",
+    "game_state_render_region",
+    "game_state_shared_region",
+    "game_state_update_film_persisted_region",
+    "global_render_data_region",
+    "global_shared_data_region",
+    "global_audio_data_region",
+};
+
+__declspec(thread) bool g_restricted_alias[k_total_restricted_memory_regions];
+__declspec(thread) void * g_restricted_address[k_total_restricted_memory_regions];
+
 /* ---------- public code */
 
-/* ---------- private code */
+char const * restricted_region_get_name(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(29, index>=0 && index<k_total_restricted_memory_regions);
+    return g_restricted_region_names[index];
+}
 
-/* ---------- reverse engineering */
+void restricted_memory_set_base_address(long index, void * address)
+{
+    assert_tag_debug_untracked_jul_11_2011(40, index>=0 && index<k_total_restricted_memory_regions);
+    g_restricted_address[index] = address;
+}
 
-// char const **g_restricted_region_names; // "?g_restricted_region_names@@3PAPBDA"
-// class c_restricted_memory *g_restricted_regions; // "?g_restricted_regions@@3PAVc_restricted_memory@@A"
-// bool *g_restricted_alias; // "?g_restricted_alias@@3PA_NA"
-// void **g_restricted_address; // "?g_restricted_address@@3PAPAXA"
+void * restricted_memory_get_address(long index, unsigned long offset)
+{
+    assert_tag_debug_untracked_jul_11_2011(46, index>=0 && index<k_total_restricted_memory_regions);
+    void * address = g_restricted_address[index];
+    assert_tag_debug_untracked_jul_11_2011(48, address != NULL);
+    assert_tag_debug_untracked_jul_11_2011(49, offset < g_restricted_regions[index].subsection_size());
+    return static_cast<unsigned char *>(address) + offset;
+}
 
-// char const * restricted_region_get_name(long);
-// void restricted_memory_set_base_address(long, void *);
-// void * restricted_memory_get_address(long, unsigned long);
-// bool restricted_region_valid(long);
-// public: bool c_restricted_memory::initialized(void) const;
-// bool restricted_region_locked_for_current_thread(long);
-// bool restricted_region_primary_locked_for_current_thread(long);
-// bool restricted_region_mirror_locked_for_current_thread(long);
-// bool restricted_region_aliased_for_current_thread(long);
-// void restricted_region_create(long, class c_restricted_section *, enum e_critical_sections, class c_restricted_memory_callbacks *);
-// void restricted_region_add_mirror(long, class c_restricted_section *);
-// void restricted_region_destroy(long);
-// unsigned int restricted_region_get_total_size(long);
-// unsigned int restricted_region_get_sector_size(long);
-// long restricted_region_get_mirror_count(long);
-// bool restricted_region_publish_to_mirror(long);
-// bool restricted_region_publish_to_mirror_blocking(long);
-// void restricted_region_reset_mirrors(long);
-// long restricted_region_add_member(long, char const *, char const *, unsigned int, long, void (*)(void *), void (*)(void *), void (*)(void *));
-// void restricted_region_free_member(long, long);
-// unsigned long restricted_region_get_member_offset(long, long);
-// void * restricted_region_get_member_address(long, long);
-// void restricted_region_clear_membership(long);
-// void restricted_region_lock_primary(long);
-// bool restricted_region_try_and_lock_primary(long);
-// void restricted_region_lock_primary_read_only(long);
-// bool restricted_region_try_and_lock_primary_read_only(long);
-// void restricted_region_unlock_primary_read_only(long);
-// bool restricted_region_lock_mirror(long);
-// bool restricted_region_try_and_lock_mirror(long);
-// void restricted_region_unlock_primary(long);
-// void restricted_region_allow_mirror_aliasing(long);
-// void restricted_region_block_mirror_aliasing(long);
-// void restricted_region_unlock_mirror(long);
-// bool restricted_region_lock_mirror_read_only(long);
-// bool restricted_region_try_and_lock_mirror_read_only(long);
-// void restricted_region_unlock_mirror_read_only(long);
-// void restricted_region_handle_gamestate_load(long);
-// bool restricted_region_validate_address(long, void const *);
-// long restricted_region_find_address(void const *);
-// void restricted_region_handle_crash_of_current_thread(void);
-// bool restricted_region_wait_for_available_mirror(long, unsigned long);
-// bool restricted_region_wait_for_new_write_mirror(long, unsigned long);
-// void restricted_region_begin_primary_aliasing(long);
-// void restricted_region_begin_aliasing_unprotected(long);
-// void restricted_region_end_primary_aliasing(long);
-// void restricted_region_add_primary_alias(long);
-// void restricted_region_remove_primary_alias(long);
-// void restricted_region_begin_mirror_aliasing(long);
-// void restricted_region_begin_mirror_aliasing_unprotected(long);
-// void restricted_region_end_mirror_aliasing(long);
-// void restricted_region_add_mirror_alias(long);
-// void restricted_region_remove_mirror_alias(long);
-// void g_restricted_regions::`dynamic atexit destructor'(void);
+bool restricted_region_valid(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(56, index>=0 && index<k_total_restricted_memory_regions);
+    return g_restricted_regions[index].initialized();
+}
 
-//char const * restricted_region_get_name(long)
-//{
-//    mangled_ppc("?restricted_region_get_name@@YAPBDJ@Z");
-//};
+bool c_restricted_memory::initialized(void) const
+{
+    return m_initialized;
+}
 
-//void restricted_memory_set_base_address(long, void *)
-//{
-//    mangled_ppc("?restricted_memory_set_base_address@@YAXJPAX@Z");
-//};
+bool restricted_region_locked_for_current_thread(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(63, index>=0 && index<k_total_restricted_memory_regions);
+    assert_tag_debug_untracked_jul_11_2011(64, g_restricted_regions[index].initialized());
+    return g_restricted_address[index] != NULL;
+}
 
-//void * restricted_memory_get_address(long, unsigned long)
-//{
-//    mangled_ppc("?restricted_memory_get_address@@YAPAXJK@Z");
-//};
+bool restricted_region_primary_locked_for_current_thread(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(71, index>=0 && index<k_total_restricted_memory_regions);
+    assert_tag_debug_untracked_jul_11_2011(72, g_restricted_regions[index].initialized());
+    return g_restricted_address[index] != NULL && !g_restricted_regions[index].mirror_locked_for_current_thread();
+}
 
-//bool restricted_region_valid(long)
-//{
-//    mangled_ppc("?restricted_region_valid@@YA_NJ@Z");
-//};
+bool restricted_region_mirror_locked_for_current_thread(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(79, index>=0 && index<k_total_restricted_memory_regions);
+    assert_tag_debug_untracked_jul_11_2011(80, g_restricted_regions[index].initialized());
+    return g_restricted_regions[index].mirror_locked_for_current_thread();
+}
 
-//public: bool c_restricted_memory::initialized(void) const
-//{
-//    mangled_ppc("?initialized@c_restricted_memory@@QBA_NXZ");
-//};
+bool restricted_region_aliased_for_current_thread(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(87, index>=0 && index<k_total_restricted_memory_regions);
+    assert_tag_debug_untracked_jul_11_2011(88, g_restricted_regions[index].initialized());
+    return g_restricted_address[index] != NULL && g_restricted_alias[index] == true;
+}
 
-//bool restricted_region_locked_for_current_thread(long)
-//{
-//    mangled_ppc("?restricted_region_locked_for_current_thread@@YA_NJ@Z");
-//};
+void restricted_region_create(long index, c_restricted_section * primary_section, e_critical_sections critical_section, c_restricted_memory_callbacks * callbacks)
+{
+    assert_tag_debug_untracked_jul_11_2011(99, index>=0 && index<k_total_restricted_memory_regions);
+    g_restricted_regions[index].initialize(index, primary_section, critical_section, callbacks);
+}
 
-//bool restricted_region_primary_locked_for_current_thread(long)
-//{
-//    mangled_ppc("?restricted_region_primary_locked_for_current_thread@@YA_NJ@Z");
-//};
+void restricted_region_add_mirror(long index, c_restricted_section * mirror_section)
+{
+    assert_tag_debug_untracked_jul_11_2011(107, index>=0 && index<k_total_restricted_memory_regions);
+    g_restricted_regions[index].add_mirror(mirror_section);
+}
 
-//bool restricted_region_mirror_locked_for_current_thread(long)
-//{
-//    mangled_ppc("?restricted_region_mirror_locked_for_current_thread@@YA_NJ@Z");
-//};
+void restricted_region_destroy(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(114, index>=0 && index<k_total_restricted_memory_regions);
+    g_restricted_regions[index].destroy();
+}
 
-//bool restricted_region_aliased_for_current_thread(long)
-//{
-//    mangled_ppc("?restricted_region_aliased_for_current_thread@@YA_NJ@Z");
-//};
+unsigned int restricted_region_get_total_size(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(121, index>=0 && index<k_total_restricted_memory_regions);
+    return g_restricted_regions[index].total_size();
+}
 
-//void restricted_region_create(long, class c_restricted_section *, enum e_critical_sections, class c_restricted_memory_callbacks *)
-//{
-//    mangled_ppc("?restricted_region_create@@YAXJPAVc_restricted_section@@W4e_critical_sections@@PAVc_restricted_memory_callbacks@@@Z");
-//};
+unsigned int restricted_region_get_sector_size(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(128, index>=0 && index<k_total_restricted_memory_regions);
+    return g_restricted_regions[index].subsection_size();
+}
 
-//void restricted_region_add_mirror(long, class c_restricted_section *)
-//{
-//    mangled_ppc("?restricted_region_add_mirror@@YAXJPAVc_restricted_section@@@Z");
-//};
+long restricted_region_get_mirror_count(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(135, index>=0 && index<k_total_restricted_memory_regions);
+    return g_restricted_regions[index].mirror_count();
+}
 
-//void restricted_region_destroy(long)
-//{
-//    mangled_ppc("?restricted_region_destroy@@YAXJ@Z");
-//};
+bool restricted_region_publish_to_mirror(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(142, index>=0 && index<k_total_restricted_memory_regions);
+    return g_restricted_regions[index].mirror_contents(false);
+}
 
-//unsigned int restricted_region_get_total_size(long)
-//{
-//    mangled_ppc("?restricted_region_get_total_size@@YAIJ@Z");
-//};
+bool restricted_region_publish_to_mirror_blocking(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(149, index>=0 && index<k_total_restricted_memory_regions);
+    return g_restricted_regions[index].mirror_contents(true);
+}
 
-//unsigned int restricted_region_get_sector_size(long)
-//{
-//    mangled_ppc("?restricted_region_get_sector_size@@YAIJ@Z");
-//};
+void restricted_region_reset_mirrors(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(156, index>=0 && index<k_total_restricted_memory_regions);
+    g_restricted_regions[index].reset_mirrors();
+}
 
-//long restricted_region_get_mirror_count(long)
-//{
-//    mangled_ppc("?restricted_region_get_mirror_count@@YAJJ@Z");
-//};
+long restricted_region_add_member(long index, char const * name, char const * file, unsigned int allocation, long alignment_bits, void (* tls_update_callback)(void *), void (* primary_update_callback)(void *), void (* mirror_update_callback)(void *))
+{
+    assert_tag_debug_untracked_jul_11_2011(170, allocation);
+    assert_tag_debug_untracked_jul_11_2011(171, tls_update_callback);
+    assert_tag_debug_untracked_jul_11_2011(172, alignment_bits>=0 && alignment_bits< 8);
+    assert_tag_debug_untracked_jul_11_2011(173, index>=0 && index<k_total_restricted_memory_regions);
+    long member_index = g_restricted_regions[index].add_member(name, file, allocation, alignment_bits, tls_update_callback, primary_update_callback, mirror_update_callback);
+    assert_tag_debug_untracked_jul_11_2011(175, member_index != NONE);
+    void * address = restricted_region_get_member_address(index, member_index);
+    assert_tag_debug_untracked_jul_11_2011(178, align_pointer(address, alignment_bits) == address);
+    tls_update_callback(address);
+    return member_index;
+}
 
-//bool restricted_region_publish_to_mirror(long)
-//{
-//    mangled_ppc("?restricted_region_publish_to_mirror@@YA_NJ@Z");
-//};
+void restricted_region_free_member(long index, long member_index)
+{
+    assert_tag_debug_untracked_jul_11_2011(188, index>=0 && index<k_total_restricted_memory_regions);
+    g_restricted_regions[index].free_member(member_index);
+}
 
-//bool restricted_region_publish_to_mirror_blocking(long)
-//{
-//    mangled_ppc("?restricted_region_publish_to_mirror_blocking@@YA_NJ@Z");
-//};
+unsigned long restricted_region_get_member_offset(long index, long member_index)
+{
+    assert_tag_debug_untracked_jul_11_2011(194, index>=0 && index<k_total_restricted_memory_regions);
+    return g_restricted_regions[index].get_member_offset(member_index);
+}
 
-//void restricted_region_reset_mirrors(long)
-//{
-//    mangled_ppc("?restricted_region_reset_mirrors@@YAXJ@Z");
-//};
+void * restricted_region_get_member_address(long index, long member_index)
+{
+    assert_tag_debug_untracked_jul_11_2011(200, index>=0 && index<k_total_restricted_memory_regions);
+    void * address = g_restricted_address[index];
+    assert_tag_debug_untracked_jul_11_2011(202, address != NULL);
+    unsigned long offset = g_restricted_regions[index].get_member_offset(member_index);
+    return static_cast<unsigned char *>(address) + offset;
+}
 
-//long restricted_region_add_member(long, char const *, char const *, unsigned int, long, void (*)(void *), void (*)(void *), void (*)(void *))
-//{
-//    mangled_ppc("?restricted_region_add_member@@YAJJPBD0IJP6AXPAX@Z22@Z");
-//};
+void restricted_region_clear_membership(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(210, index>=0 && index<k_total_restricted_memory_regions);
+    g_restricted_regions[index].clear_membership();
+}
 
-//void restricted_region_free_member(long, long)
-//{
-//    mangled_ppc("?restricted_region_free_member@@YAXJJ@Z");
-//};
+void restricted_region_lock_primary(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(217, index>=0 && index<k_total_restricted_memory_regions);
+    void * base_address = g_restricted_regions[index].lock_primary();
+    assert_tag_debug_untracked_jul_11_2011(221, base_address);
+    assert_tag_debug_untracked_jul_11_2011(223, g_restricted_address[index] == NULL);
+    g_restricted_address[index] = base_address;
+}
 
-//unsigned long restricted_region_get_member_offset(long, long)
-//{
-//    mangled_ppc("?restricted_region_get_member_offset@@YAKJJ@Z");
-//};
+bool restricted_region_try_and_lock_primary(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(230, index>=0 && index<k_total_restricted_memory_regions);
+    void * address = g_restricted_regions[index].try_and_lock_primary();
+    assert_tag_debug_untracked_jul_11_2011(235, g_restricted_address[index] == NULL);
+    g_restricted_address[index] = address;
+    return address != NULL;
+}
 
-//void * restricted_region_get_member_address(long, long)
-//{
-//    mangled_ppc("?restricted_region_get_member_address@@YAPAXJJ@Z");
-//};
+void restricted_region_lock_primary_read_only(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(244, index>=0 && index<k_total_restricted_memory_regions);
+    void * base_address = g_restricted_regions[index].lock_primary_read_only();
+    assert_tag_debug_untracked_jul_11_2011(248, base_address);
+    assert_tag_debug_untracked_jul_11_2011(250, g_restricted_address[index] == NULL);
+    g_restricted_address[index] = base_address;
+}
 
-//void restricted_region_clear_membership(long)
-//{
-//    mangled_ppc("?restricted_region_clear_membership@@YAXJ@Z");
-//};
+bool restricted_region_try_and_lock_primary_read_only(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(257, index>=0 && index<k_total_restricted_memory_regions);
+    void * address = g_restricted_regions[index].try_and_lock_primary_read_only();
+    assert_tag_debug_untracked_jul_11_2011(262, g_restricted_address[index] == NULL);
+    g_restricted_address[index] = address;
+    return address != NULL;
+}
 
-//void restricted_region_lock_primary(long)
-//{
-//    mangled_ppc("?restricted_region_lock_primary@@YAXJ@Z");
-//};
+void restricted_region_unlock_primary_read_only(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(271, index>=0 && index<k_total_restricted_memory_regions);
+    assert_tag_debug_untracked_jul_11_2011(272, g_restricted_address[index] != NULL);
+    g_restricted_address[index] = NULL;
+    g_restricted_regions[index].unlock_primary_read_only();
+}
 
-//bool restricted_region_try_and_lock_primary(long)
-//{
-//    mangled_ppc("?restricted_region_try_and_lock_primary@@YA_NJ@Z");
-//};
+bool restricted_region_lock_mirror(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(282, index>=0 && index<k_total_restricted_memory_regions);
+    void * address = g_restricted_regions[index].lock_mirror();
+    assert_tag_debug_untracked_jul_11_2011(287, g_restricted_address[index] == NULL);
+    g_restricted_address[index] = address;
+    return address != NULL;
+}
 
-//void restricted_region_lock_primary_read_only(long)
-//{
-//    mangled_ppc("?restricted_region_lock_primary_read_only@@YAXJ@Z");
-//};
+bool restricted_region_try_and_lock_mirror(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(296, index>=0 && index<k_total_restricted_memory_regions);
+    void * address = g_restricted_regions[index].try_and_lock_mirror();
+    assert_tag_debug_untracked_jul_11_2011(301, g_restricted_address[index] == NULL);
+    g_restricted_address[index] = address;
+    return address != NULL;
+}
 
-//bool restricted_region_try_and_lock_primary_read_only(long)
-//{
-//    mangled_ppc("?restricted_region_try_and_lock_primary_read_only@@YA_NJ@Z");
-//};
+void restricted_region_unlock_primary(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(310, index>=0 && index<k_total_restricted_memory_regions);
+    assert_tag_debug_untracked_jul_11_2011(311, g_restricted_address[index] != NULL);
+    g_restricted_address[index] = NULL;
+    g_restricted_regions[index].unlock_primary();
+}
 
-//void restricted_region_unlock_primary_read_only(long)
-//{
-//    mangled_ppc("?restricted_region_unlock_primary_read_only@@YAXJ@Z");
-//};
+void restricted_region_allow_mirror_aliasing(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(321, index>=0 && index<k_total_restricted_memory_regions);
+    assert_tag_debug_untracked_jul_11_2011(322, g_restricted_address[index] != NULL);
+    g_restricted_regions[index].allow_aliasing();
+}
 
-//bool restricted_region_lock_mirror(long)
-//{
-//    mangled_ppc("?restricted_region_lock_mirror@@YA_NJ@Z");
-//};
+void restricted_region_block_mirror_aliasing(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(332, index>=0 && index<k_total_restricted_memory_regions);
+    assert_tag_debug_untracked_jul_11_2011(333, g_restricted_address[index] != NULL);
+    g_restricted_regions[index].block_aliasing();
+}
 
-//bool restricted_region_try_and_lock_mirror(long)
-//{
-//    mangled_ppc("?restricted_region_try_and_lock_mirror@@YA_NJ@Z");
-//};
+void restricted_region_unlock_mirror(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(343, index>=0 && index<k_total_restricted_memory_regions);
+    assert_tag_debug_untracked_jul_11_2011(344, g_restricted_address[index] != NULL);
+    g_restricted_address[index] = NULL;
+    g_restricted_regions[index].unlock_mirror();
+}
 
-//void restricted_region_unlock_primary(long)
-//{
-//    mangled_ppc("?restricted_region_unlock_primary@@YAXJ@Z");
-//};
+bool restricted_region_lock_mirror_read_only(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(354, index>=0 && index<k_total_restricted_memory_regions);
+    void * address = g_restricted_regions[index].lock_mirror_read_only();
+    assert_tag_debug_untracked_jul_11_2011(359, g_restricted_address[index] == NULL);
+    g_restricted_address[index] = address;
+    return address != NULL;
+}
 
-//void restricted_region_allow_mirror_aliasing(long)
-//{
-//    mangled_ppc("?restricted_region_allow_mirror_aliasing@@YAXJ@Z");
-//};
+bool restricted_region_try_and_lock_mirror_read_only(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(368, index>=0 && index<k_total_restricted_memory_regions);
+    void * address = g_restricted_regions[index].try_and_lock_mirror_read_only();
+    assert_tag_debug_untracked_jul_11_2011(373, g_restricted_address[index] == NULL);
+    g_restricted_address[index] = address;
+    return address != NULL;
+}
 
-//void restricted_region_block_mirror_aliasing(long)
-//{
-//    mangled_ppc("?restricted_region_block_mirror_aliasing@@YAXJ@Z");
-//};
+void restricted_region_unlock_mirror_read_only(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(382, index>=0 && index<k_total_restricted_memory_regions);
+    assert_tag_debug_untracked_jul_11_2011(383, g_restricted_address[index] != NULL);
+    g_restricted_address[index] = NULL;
+    g_restricted_regions[index].unlock_mirror_read_only();
+}
 
-//void restricted_region_unlock_mirror(long)
-//{
-//    mangled_ppc("?restricted_region_unlock_mirror@@YAXJ@Z");
-//};
+void restricted_region_handle_gamestate_load(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(414, index>=0 && index<k_total_restricted_memory_regions);
+    g_restricted_regions[index].handle_gamestate_load();
+}
 
-//bool restricted_region_lock_mirror_read_only(long)
-//{
-//    mangled_ppc("?restricted_region_lock_mirror_read_only@@YA_NJ@Z");
-//};
+bool restricted_region_validate_address(long index, void const * address)
+{
+    assert_tag_debug_untracked_jul_11_2011(424, index>=0 && index<k_total_restricted_memory_regions);
+    bool valid = false;
+    if (g_restricted_address[index] != NULL)
+    {
+        void * base_address = g_restricted_address[index];
+        void * end_address = static_cast<unsigned char *>(base_address) + g_restricted_regions[index].subsection_size();
+        valid = address >= base_address && address < end_address;
+    }
+    return valid;
+}
 
-//bool restricted_region_try_and_lock_mirror_read_only(long)
-//{
-//    mangled_ppc("?restricted_region_try_and_lock_mirror_read_only@@YA_NJ@Z");
-//};
+long restricted_region_find_address(void const * address)
+{
+    long region_index = NONE;
+    for (long index = 0; region_index == NONE && index < k_total_restricted_memory_regions; ++index)
+    {
+        if (restricted_region_validate_address(index, address))
+        {
+            region_index = index;
+        }
+    }
+    return region_index;
+}
 
-//void restricted_region_unlock_mirror_read_only(long)
-//{
-//    mangled_ppc("?restricted_region_unlock_mirror_read_only@@YAXJ@Z");
-//};
+void restricted_region_handle_crash_of_current_thread(void)
+{
+    for (long index = 0; index < k_total_restricted_memory_regions; ++index)
+    {
+        g_restricted_address[index] = NULL;
+        if (g_restricted_regions[index].initialized())
+        {
+            g_restricted_regions[index].handle_crash_of_current_thread();
+        }
+    }
+}
 
-//void restricted_region_handle_gamestate_load(long)
-//{
-//    mangled_ppc("?restricted_region_handle_gamestate_load@@YAXJ@Z");
-//};
+bool restricted_region_wait_for_available_mirror(long index, unsigned long timeout_ms)
+{
+    assert_tag_debug_untracked_jul_11_2011(472, index>=0 && index<k_total_restricted_memory_regions);
+    return g_restricted_regions[index].wait_for_available_mirror(timeout_ms);
+}
 
-//bool restricted_region_validate_address(long, void const *)
-//{
-//    mangled_ppc("?restricted_region_validate_address@@YA_NJPBX@Z");
-//};
+bool restricted_region_wait_for_new_write_mirror(long index, unsigned long timeout_ms)
+{
+    assert_tag_debug_untracked_jul_11_2011(480, index>=0 && index<k_total_restricted_memory_regions);
+    return g_restricted_regions[index].wait_for_new_write_mirror(timeout_ms);
+}
 
-//long restricted_region_find_address(void const *)
-//{
-//    mangled_ppc("?restricted_region_find_address@@YAJPBX@Z");
-//};
+void restricted_region_begin_primary_aliasing(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(487, index>=0 && index<k_total_restricted_memory_regions);
+    assert_tag_debug_untracked_jul_11_2011(488, g_restricted_address[index] != NULL);
+    g_restricted_regions[index].begin_primary_aliasing();
+}
 
-//void restricted_region_handle_crash_of_current_thread(void)
-//{
-//    mangled_ppc("?restricted_region_handle_crash_of_current_thread@@YAXXZ");
-//};
+void restricted_region_begin_aliasing_unprotected(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(496, index>=0 && index<k_total_restricted_memory_regions);
+    assert_tag_debug_untracked_jul_11_2011(497, g_restricted_address[index] != NULL);
+    g_restricted_regions[index].begin_aliasing_unprotected();
+}
 
-//bool restricted_region_wait_for_available_mirror(long, unsigned long)
-//{
-//    mangled_ppc("?restricted_region_wait_for_available_mirror@@YA_NJK@Z");
-//};
+void restricted_region_end_primary_aliasing(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(505, index>=0 && index<k_total_restricted_memory_regions);
+    assert_tag_debug_untracked_jul_11_2011(506, g_restricted_address[index] != NULL);
+    g_restricted_regions[index].end_primary_aliasing();
+}
 
-//bool restricted_region_wait_for_new_write_mirror(long, unsigned long)
-//{
-//    mangled_ppc("?restricted_region_wait_for_new_write_mirror@@YA_NJK@Z");
-//};
+void restricted_region_add_primary_alias(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(514, index>=0 && index<k_total_restricted_memory_regions);
+    assert_tag_debug_untracked_jul_11_2011(515, g_restricted_address[index] == NULL);
+    g_restricted_address[index] = g_restricted_regions[index].add_primary_alias();
+    g_restricted_alias[index] = true;
+}
 
-//void restricted_region_begin_primary_aliasing(long)
-//{
-//    mangled_ppc("?restricted_region_begin_primary_aliasing@@YAXJ@Z");
-//};
+void restricted_region_remove_primary_alias(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(524, index>=0 && index<k_total_restricted_memory_regions);
+    assert_tag_debug_untracked_jul_11_2011(525, restricted_region_aliased_for_current_thread(index));
+    g_restricted_regions[index].remove_primary_alias();
+    g_restricted_address[index] = NULL;
+    g_restricted_alias[index] = false;
+}
 
-//void restricted_region_begin_aliasing_unprotected(long)
-//{
-//    mangled_ppc("?restricted_region_begin_aliasing_unprotected@@YAXJ@Z");
-//};
+void restricted_region_begin_mirror_aliasing(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(535, index>=0 && index<k_total_restricted_memory_regions);
+    assert_tag_debug_untracked_jul_11_2011(536, g_restricted_address[index] != NULL);
+    g_restricted_regions[index].begin_mirror_aliasing();
+}
 
-//void restricted_region_end_primary_aliasing(long)
-//{
-//    mangled_ppc("?restricted_region_end_primary_aliasing@@YAXJ@Z");
-//};
+void restricted_region_begin_mirror_aliasing_unprotected(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(544, index>=0 && index<k_total_restricted_memory_regions);
+    assert_tag_debug_untracked_jul_11_2011(545, g_restricted_address[index] != NULL);
+    g_restricted_regions[index].begin_mirror_aliasing_unprotected();
+}
 
-//void restricted_region_add_primary_alias(long)
-//{
-//    mangled_ppc("?restricted_region_add_primary_alias@@YAXJ@Z");
-//};
+void restricted_region_end_mirror_aliasing(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(553, index>=0 && index<k_total_restricted_memory_regions);
+    assert_tag_debug_untracked_jul_11_2011(554, g_restricted_address[index] != NULL);
+    g_restricted_regions[index].end_mirror_aliasing();
+}
 
-//void restricted_region_remove_primary_alias(long)
-//{
-//    mangled_ppc("?restricted_region_remove_primary_alias@@YAXJ@Z");
-//};
+void restricted_region_add_mirror_alias(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(562, index>=0 && index<k_total_restricted_memory_regions);
+    assert_tag_debug_untracked_jul_11_2011(563, g_restricted_address[index] == NULL);
+    g_restricted_address[index] = g_restricted_regions[index].add_mirror_alias();
+    g_restricted_alias[index] = true;
+}
 
-//void restricted_region_begin_mirror_aliasing(long)
-//{
-//    mangled_ppc("?restricted_region_begin_mirror_aliasing@@YAXJ@Z");
-//};
-
-//void restricted_region_begin_mirror_aliasing_unprotected(long)
-//{
-//    mangled_ppc("?restricted_region_begin_mirror_aliasing_unprotected@@YAXJ@Z");
-//};
-
-//void restricted_region_end_mirror_aliasing(long)
-//{
-//    mangled_ppc("?restricted_region_end_mirror_aliasing@@YAXJ@Z");
-//};
-
-//void restricted_region_add_mirror_alias(long)
-//{
-//    mangled_ppc("?restricted_region_add_mirror_alias@@YAXJ@Z");
-//};
-
-//void restricted_region_remove_mirror_alias(long)
-//{
-//    mangled_ppc("?restricted_region_remove_mirror_alias@@YAXJ@Z");
-//};
-
-//void g_restricted_regions::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_restricted_regions@@YAXXZ");
-//};
-
+void restricted_region_remove_mirror_alias(long index)
+{
+    assert_tag_debug_untracked_jul_11_2011(572, index>=0 && index<k_total_restricted_memory_regions);
+    assert_tag_debug_untracked_jul_11_2011(573, restricted_region_aliased_for_current_thread(index));
+    g_restricted_regions[index].remove_mirror_alias();
+    g_restricted_address[index] = NULL;
+    g_restricted_alias[index] = false;
+}
