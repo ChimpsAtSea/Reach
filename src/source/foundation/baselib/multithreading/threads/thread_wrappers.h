@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern bool thread_switch(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

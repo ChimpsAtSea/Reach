@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void events_internal_error(char const * format, ...);
+
 /* ---------- globals */
 
 /* ---------- public code */
