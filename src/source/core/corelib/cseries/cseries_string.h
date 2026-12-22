@@ -40,6 +40,7 @@ extern long ascii_stricmp(char const * s1, char const * s2);
 extern long csstricmp(char const * s1, char const * s2);
 extern long csstrnicmp(char const* s1, char const* s2, size_t count);
 extern char * csstristr(char const * haystack, char const * needle);
+extern size_t csstrnlen(char const * s, size_t size);
 extern char * csstrnzcpy(char * s1, char const * s2, size_t s1_size);
 extern char* csstrnzcat(char* s1, char const* s2, size_t s1_size);
 extern char * csstrnzncat(char * s1, char const * s2, size_t s1_size, size_t count);

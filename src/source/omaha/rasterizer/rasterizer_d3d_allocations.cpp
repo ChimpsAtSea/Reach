@@ -2,6 +2,22 @@
 
 #include "omaha\rasterizer\rasterizer_d3d_allocations.h"
 
+#include <xgraphics.h>
+#include <string.h>
+
+#include "omaha\cseries\cseries.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "foundation\baselib\errors\output\output_globals.h"
+#include "foundation\baselib\memory\debug_memory\debug_memory_allocators.h"
+#include "blamlib\cseries_xenon.h"
+#include "omaha\rasterizer\rasterizer_xenon_d3d_helpers.h"
+
+#ifndef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\rasterizer\\rasterizer_d3d_allocations.cpp"
+#endif
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -10,381 +26,1137 @@
 
 /* ---------- globals */
 
+c_d3d_resource_tracker::s_allocation_info c_d3d_resource_tracker::m_allocated_vertex_declarations[c_d3d_resource_tracker::k_max_vertex_declarations];
+c_d3d_resource_tracker::s_allocation_info c_d3d_resource_tracker::m_allocated_surfaces[c_d3d_resource_tracker::k_max_surfaces];
+c_d3d_resource_tracker::s_allocation_info c_d3d_resource_tracker::m_allocated_textures[c_d3d_resource_tracker::k_max_textures];
+c_d3d_resource_tracker::s_allocation_info c_d3d_resource_tracker::m_allocated_d3d_pixel_shaders[c_d3d_resource_tracker::k_max_pixel_shaders];
+c_d3d_resource_tracker::s_allocation_info c_d3d_resource_tracker::m_allocated_d3d_vertex_shaders[c_d3d_resource_tracker::k_max_vertex_shaders];
+c_d3d_resource_tracker::s_allocation_info c_d3d_resource_tracker::m_allocated_d3d_index_buffers[c_d3d_resource_tracker::k_max_index_buffers];
+c_d3d_resource_tracker::s_allocation_info c_d3d_resource_tracker::m_allocated_d3d_vertex_buffers[c_d3d_resource_tracker::k_max_vertex_buffers];
+
+D3DDevice * c_d3d_resource_allocator::m_d3d_device_ptr = NULL;
+long c_d3d_resource_tracker::m_num_of_allocated_vertex_buffers = 0;
+long c_d3d_resource_tracker::m_num_of_allocated_index_buffers = 0;
+long c_d3d_resource_tracker::m_num_of_allocated_vertex_shaders = 0;
+long c_d3d_resource_tracker::m_num_of_allocated_pixel_shaders = 0;
+long c_d3d_resource_tracker::m_num_of_allocated_textures = 0;
+long c_d3d_resource_tracker::m_num_of_allocated_surfaces = 0;
+long c_d3d_resource_tracker::m_num_of_allocated_vertex_declarations = 0;
+long c_d3d_resource_tracker::m_allocation_id_count = 0;
+
 /* ---------- public code */
 
-/* ---------- private code */
+long c_d3d_resource_tracker::release_pixel_shaders_for_cache(void)
+{
+    long hr = 0;
+    return hr;
+}
 
-/* ---------- reverse engineering */
+long c_d3d_resource_tracker::release_vertex_shaders_for_cache(void)
+{
+    long hr = 0;
+    return hr;
+}
 
-// private: static struct c_d3d_resource_tracker::s_allocation_info *c_d3d_resource_tracker::m_allocated_vertex_declarations; // "?m_allocated_vertex_declarations@c_d3d_resource_tracker@@0PAUs_allocation_info@1@A"
-// private: static struct c_d3d_resource_tracker::s_allocation_info *c_d3d_resource_tracker::m_allocated_surfaces; // "?m_allocated_surfaces@c_d3d_resource_tracker@@0PAUs_allocation_info@1@A"
-// private: static struct c_d3d_resource_tracker::s_allocation_info *c_d3d_resource_tracker::m_allocated_textures; // "?m_allocated_textures@c_d3d_resource_tracker@@0PAUs_allocation_info@1@A"
-// private: static struct c_d3d_resource_tracker::s_allocation_info *c_d3d_resource_tracker::m_allocated_d3d_pixel_shaders; // "?m_allocated_d3d_pixel_shaders@c_d3d_resource_tracker@@0PAUs_allocation_info@1@A"
-// private: static struct c_d3d_resource_tracker::s_allocation_info *c_d3d_resource_tracker::m_allocated_d3d_vertex_shaders; // "?m_allocated_d3d_vertex_shaders@c_d3d_resource_tracker@@0PAUs_allocation_info@1@A"
-// private: static struct c_d3d_resource_tracker::s_allocation_info *c_d3d_resource_tracker::m_allocated_d3d_index_buffers; // "?m_allocated_d3d_index_buffers@c_d3d_resource_tracker@@0PAUs_allocation_info@1@A"
-// private: static struct c_d3d_resource_tracker::s_allocation_info *c_d3d_resource_tracker::m_allocated_d3d_vertex_buffers; // "?m_allocated_d3d_vertex_buffers@c_d3d_resource_tracker@@0PAUs_allocation_info@1@A"
-// private: static struct D3DDevice *c_d3d_resource_allocator::m_d3d_device_ptr; // "?m_d3d_device_ptr@c_d3d_resource_allocator@@0PAUD3DDevice@@A"
-// private: static long c_d3d_resource_tracker::m_num_of_allocated_vertex_buffers; // "?m_num_of_allocated_vertex_buffers@c_d3d_resource_tracker@@0JA"
-// private: static long c_d3d_resource_tracker::m_num_of_allocated_index_buffers; // "?m_num_of_allocated_index_buffers@c_d3d_resource_tracker@@0JA"
-// private: static long c_d3d_resource_tracker::m_num_of_allocated_vertex_shaders; // "?m_num_of_allocated_vertex_shaders@c_d3d_resource_tracker@@0JA"
-// private: static long c_d3d_resource_tracker::m_num_of_allocated_pixel_shaders; // "?m_num_of_allocated_pixel_shaders@c_d3d_resource_tracker@@0JA"
-// private: static long c_d3d_resource_tracker::m_num_of_allocated_textures; // "?m_num_of_allocated_textures@c_d3d_resource_tracker@@0JA"
-// private: static long c_d3d_resource_tracker::m_num_of_allocated_surfaces; // "?m_num_of_allocated_surfaces@c_d3d_resource_tracker@@0JA"
-// private: static long c_d3d_resource_tracker::m_num_of_allocated_vertex_declarations; // "?m_num_of_allocated_vertex_declarations@c_d3d_resource_tracker@@0JA"
-// private: static long c_d3d_resource_tracker::m_allocation_id_count; // "?m_allocation_id_count@c_d3d_resource_tracker@@0JA"
+long c_d3d_resource_tracker::add_resource_helper(void * resource, s_allocation_info * allocations, long max_resources, long * count)
+{
+    assert_tag_debug_untracked_jul_11_2011(75, *count <= max_resources -1);
+    allocations[*count].resource = resource;
+    allocations[*count].allocation_id = m_allocation_id_count;
+    *count += 1;
+    m_allocation_id_count += 1;
+    return *count;
+}
 
-// public: static long c_d3d_resource_tracker::release_pixel_shaders_for_cache(void);
-// public: static long c_d3d_resource_tracker::release_vertex_shaders_for_cache(void);
-// private: static long c_d3d_resource_tracker::add_resource_helper(void *, struct c_d3d_resource_tracker::s_allocation_info *, long, long *);
-// private: static long c_d3d_resource_tracker::remove_resource_helper(void const *, struct c_d3d_resource_tracker::s_allocation_info *, long *);
-// public: static long c_d3d_resource_tracker::add_vertex_shader(struct D3DVertexShader *);
-// public: static long c_d3d_resource_tracker::add_pixel_shader(struct D3DPixelShader *);
-// public: static long c_d3d_resource_tracker::add_vertex_buffer(struct D3DVertexBuffer *);
-// public: static long c_d3d_resource_tracker::add_index_buffer(struct D3DIndexBuffer *);
-// public: static long c_d3d_resource_tracker::add_texture(struct D3DBaseTexture *);
-// public: static long c_d3d_resource_tracker::add_surface(struct D3DSurface *);
-// public: static long c_d3d_resource_tracker::add_vertex_declaration(struct D3DVertexDeclaration *);
-// public: static long c_d3d_resource_tracker::remove_vertex_shader(struct D3DVertexShader *);
-// public: static long c_d3d_resource_tracker::remove_pixel_shader(struct D3DPixelShader *);
-// public: static long c_d3d_resource_tracker::remove_vertex_buffer(struct D3DVertexBuffer *);
-// public: static long c_d3d_resource_tracker::remove_index_buffer(struct D3DIndexBuffer *);
-// public: static long c_d3d_resource_tracker::remove_texture(struct D3DBaseTexture *);
-// public: static long c_d3d_resource_tracker::remove_surface(struct D3DSurface *);
-// public: static long c_d3d_resource_tracker::remove_vertex_declaration(struct D3DVertexDeclaration *);
-// public: static long c_d3d_resource_tracker::release_all_allocated_vertex_shaders(void);
-// public: static long c_d3d_resource_tracker::release_all_allocated_pixel_shaders(void);
-// public: static long c_d3d_resource_tracker::release_all_allocated_vertex_buffers(void);
-// public: static long c_d3d_resource_tracker::release_all_allocated_index_buffers(void);
-// public: static void c_d3d_resource_allocator::set_d3d_device(struct D3DDevice *);
-// public: static long c_d3d_resource_allocator::create_d3d_vertex_buffer(unsigned int, unsigned long, unsigned long, unsigned long, struct D3DVertexBuffer **, void **);
-// public: static long c_d3d_resource_allocator::create_d3d_index_buffer(unsigned int, unsigned long, enum _D3DFORMAT, unsigned long, struct D3DIndexBuffer **, void **);
-// public: static long c_d3d_resource_allocator::create_vertex_shader(unsigned long const *, struct D3DVertexShader **);
-// public: static long c_d3d_resource_allocator::create_pixel_shader(unsigned long const *, struct D3DPixelShader **);
-// public: static long c_d3d_resource_allocator::create_vertex_declaration(struct _D3DVERTEXELEMENT9const *, struct D3DVertexDeclaration **);
-// public: static long c_d3d_resource_allocator::create_texture(unsigned int, unsigned int, unsigned int, unsigned long, enum _D3DFORMAT, unsigned long, struct D3DTexture **, unsigned long *, unsigned char *, unsigned long);
-// void * allocate_d3d_memory_tracked(unsigned long, char const *);
-// public: static long c_d3d_resource_allocator::create_cube_texture(unsigned int, unsigned int, unsigned long, enum _D3DFORMAT, unsigned long, struct D3DCubeTexture **, unsigned long *, unsigned char *, unsigned long);
-// public: static long c_d3d_resource_allocator::create_volume_texture(unsigned int, unsigned int, unsigned int, unsigned int, unsigned long, enum _D3DFORMAT, unsigned long, struct D3DVolumeTexture **, unsigned long *, unsigned char *, unsigned long);
-// public: static long c_d3d_resource_allocator::create_depth_stencil_surface(unsigned int, unsigned int, enum _D3DFORMAT, enum _D3DMULTISAMPLE_TYPE, unsigned long, int, struct D3DSurface **, void const *);
-// public: static long c_d3d_resource_allocator::create_render_target(unsigned int, unsigned int, enum _D3DFORMAT, enum _D3DMULTISAMPLE_TYPE, unsigned long, int, struct D3DSurface **, void const *);
-// public: static long c_d3d_resource_allocator::create_array_texture(unsigned int, unsigned int, unsigned int, unsigned int, unsigned long, enum _D3DFORMAT, unsigned long, struct D3DArrayTexture **, unsigned long *, unsigned char *, unsigned long);
-// public: static long c_d3d_resource_allocator::create_off_screen_plain_surface(unsigned int, unsigned int, enum _D3DFORMAT, struct D3DSurface **);
-// public: static void c_d3d_resource_allocator::verify_d3d_resource_is_unlocked(struct D3DResource *);
-// public: static long c_d3d_resource_allocator::release_d3d_vertex_buffer(struct D3DVertexBuffer *);
-// public: static long c_d3d_resource_allocator::release_d3d_index_buffer(struct D3DIndexBuffer *);
-// public: static long c_d3d_resource_allocator::release_vertex_shader(struct D3DVertexShader *);
-// public: static long c_d3d_resource_allocator::release_pixel_shader(struct D3DPixelShader *);
-// public: static long c_d3d_resource_allocator::release_texture(struct D3DBaseTexture *, bool);
-// void free_d3d_memory_tracked(void *);
-// public: static long c_d3d_resource_allocator::release_vertex_declaration(struct D3DVertexDeclaration *);
-// public: static long c_d3d_resource_allocator::release_surface(struct D3DSurface *);
-// public: static long c_d3d_resource_tracker::release_all_allocated_surfaces(void);
-// public: static long c_d3d_resource_tracker::release_all_allocated_textures(void);
-// public: static long c_d3d_resource_tracker::release_all_allocated_vertex_declarations(void);
-// public: static void c_d3d_resource_tracker::get_allocated_resource_counts(long *, long *, long *, long *, long *, long *, long *);
-// void d3d_resource_tracker_output_allocated_resource_counts(void);
-// public: static long c_d3d_resource_allocator::release_all_d3d_resources(void);
-// public: long D3DDevice::CreateVertexBuffer(unsigned int, unsigned long, unsigned long, unsigned long, struct D3DVertexBuffer **, void **);
-// public: long D3DDevice::CreateIndexBuffer(unsigned int, unsigned long, enum _D3DFORMAT, unsigned long, struct D3DIndexBuffer **, void **);
-// public: long D3DDevice::CreateVertexDeclaration(struct _D3DVERTEXELEMENT9const *, struct D3DVertexDeclaration **);
-// public: long D3DDevice::CreateRenderTarget(unsigned int, unsigned int, enum _D3DFORMAT, enum _D3DMULTISAMPLE_TYPE, unsigned long, int, struct D3DSurface **, struct _D3DSURFACE_PARAMETERS const *);
-// public: long D3DDevice::CreateDepthStencilSurface(unsigned int, unsigned int, enum _D3DFORMAT, enum _D3DMULTISAMPLE_TYPE, unsigned long, int, struct D3DSurface **, struct _D3DSURFACE_PARAMETERS const *);
-// public: long D3DDevice::CreateVertexShader(unsigned long const *, struct D3DVertexShader **);
-// public: long D3DDevice::CreatePixelShader(unsigned long const *, struct D3DPixelShader **);
-// void * operator new(unsigned int, char const *, long, enum e_operator_dummy);
+long c_d3d_resource_tracker::remove_resource_helper(void const * resource, s_allocation_info * allocations, long * count)
+{
+    long found_index = NONE;
+    for (long index = 0; index < *count; ++index)
+    {
+        if (allocations[index].resource == resource)
+        {
+            found_index = index;
+            break;
+        }
+    }
+    if (found_index != -1)
+    {
+        for (long shift_index = found_index; shift_index < *count - 1; ++shift_index)
+        {
+            memcpy(&allocations[shift_index], &allocations[shift_index + 1], sizeof(s_allocation_info));
+        }
+        *count -= 1;
+        return *count;
+    }
+    else
+    {
+        return -1;
+    }
+}
 
-//public: static long c_d3d_resource_tracker::release_pixel_shaders_for_cache(void)
-//{
-//    mangled_ppc("?release_pixel_shaders_for_cache@c_d3d_resource_tracker@@SAJXZ");
-//};
+long c_d3d_resource_tracker::add_vertex_shader(D3DVertexShader * shader)
+{
+    long result = add_resource_helper(shader, m_allocated_d3d_vertex_shaders, k_max_vertex_shaders, &m_num_of_allocated_vertex_shaders);
+    return result;
+}
 
-//public: static long c_d3d_resource_tracker::release_vertex_shaders_for_cache(void)
-//{
-//    mangled_ppc("?release_vertex_shaders_for_cache@c_d3d_resource_tracker@@SAJXZ");
-//};
+long c_d3d_resource_tracker::add_pixel_shader(D3DPixelShader * shader)
+{
+    long result = add_resource_helper(shader, m_allocated_d3d_pixel_shaders, k_max_pixel_shaders, &m_num_of_allocated_pixel_shaders);
+    return result;
+}
 
-//private: static long c_d3d_resource_tracker::add_resource_helper(void *, struct c_d3d_resource_tracker::s_allocation_info *, long, long *)
-//{
-//    mangled_ppc("?add_resource_helper@c_d3d_resource_tracker@@CAJPAXPAUs_allocation_info@1@JPAJ@Z");
-//};
+long c_d3d_resource_tracker::add_vertex_buffer(D3DVertexBuffer * buffer)
+{
+    long result = add_resource_helper(buffer, m_allocated_d3d_vertex_buffers, k_max_vertex_buffers, &m_num_of_allocated_vertex_buffers);
+    return result;
+}
 
-//private: static long c_d3d_resource_tracker::remove_resource_helper(void const *, struct c_d3d_resource_tracker::s_allocation_info *, long *)
-//{
-//    mangled_ppc("?remove_resource_helper@c_d3d_resource_tracker@@CAJPBXPAUs_allocation_info@1@PAJ@Z");
-//};
+long c_d3d_resource_tracker::add_index_buffer(D3DIndexBuffer * buffer)
+{
+    long result = add_resource_helper(buffer, m_allocated_d3d_index_buffers, k_max_index_buffers, &m_num_of_allocated_index_buffers);
+    return result;
+}
 
-//public: static long c_d3d_resource_tracker::add_vertex_shader(struct D3DVertexShader *)
-//{
-//    mangled_ppc("?add_vertex_shader@c_d3d_resource_tracker@@SAJPAUD3DVertexShader@@@Z");
-//};
+long c_d3d_resource_tracker::add_texture(D3DBaseTexture * texture)
+{
+    long result = add_resource_helper(texture, m_allocated_textures, k_max_textures, &m_num_of_allocated_textures);
+    return result;
+}
 
-//public: static long c_d3d_resource_tracker::add_pixel_shader(struct D3DPixelShader *)
-//{
-//    mangled_ppc("?add_pixel_shader@c_d3d_resource_tracker@@SAJPAUD3DPixelShader@@@Z");
-//};
+long c_d3d_resource_tracker::add_surface(D3DSurface * surface)
+{
+    long result = add_resource_helper(surface, m_allocated_surfaces, k_max_surfaces, &m_num_of_allocated_surfaces);
+    return result;
+}
 
-//public: static long c_d3d_resource_tracker::add_vertex_buffer(struct D3DVertexBuffer *)
-//{
-//    mangled_ppc("?add_vertex_buffer@c_d3d_resource_tracker@@SAJPAUD3DVertexBuffer@@@Z");
-//};
+long c_d3d_resource_tracker::add_vertex_declaration(D3DVertexDeclaration * declaration)
+{
+    long result = add_resource_helper(declaration, m_allocated_vertex_declarations, k_max_vertex_declarations, &m_num_of_allocated_vertex_declarations);
+    return result;
+}
 
-//public: static long c_d3d_resource_tracker::add_index_buffer(struct D3DIndexBuffer *)
-//{
-//    mangled_ppc("?add_index_buffer@c_d3d_resource_tracker@@SAJPAUD3DIndexBuffer@@@Z");
-//};
+long c_d3d_resource_tracker::remove_vertex_shader(D3DVertexShader * shader)
+{
+    long result = remove_resource_helper(shader, m_allocated_d3d_vertex_shaders, &m_num_of_allocated_vertex_shaders);
+    return result;
+}
 
-//public: static long c_d3d_resource_tracker::add_texture(struct D3DBaseTexture *)
-//{
-//    mangled_ppc("?add_texture@c_d3d_resource_tracker@@SAJPAUD3DBaseTexture@@@Z");
-//};
+long c_d3d_resource_tracker::remove_pixel_shader(D3DPixelShader * shader)
+{
+    long result = remove_resource_helper(shader, m_allocated_d3d_pixel_shaders, &m_num_of_allocated_pixel_shaders);
+    return result;
+}
 
-//public: static long c_d3d_resource_tracker::add_surface(struct D3DSurface *)
-//{
-//    mangled_ppc("?add_surface@c_d3d_resource_tracker@@SAJPAUD3DSurface@@@Z");
-//};
+long c_d3d_resource_tracker::remove_vertex_buffer(D3DVertexBuffer * buffer)
+{
+    long result = remove_resource_helper(buffer, m_allocated_d3d_vertex_buffers, &m_num_of_allocated_vertex_buffers);
+    return result;
+}
 
-//public: static long c_d3d_resource_tracker::add_vertex_declaration(struct D3DVertexDeclaration *)
-//{
-//    mangled_ppc("?add_vertex_declaration@c_d3d_resource_tracker@@SAJPAUD3DVertexDeclaration@@@Z");
-//};
+long c_d3d_resource_tracker::remove_index_buffer(D3DIndexBuffer * buffer)
+{
+    long result = remove_resource_helper(buffer, m_allocated_d3d_index_buffers, &m_num_of_allocated_index_buffers);
+    return result;
+}
 
-//public: static long c_d3d_resource_tracker::remove_vertex_shader(struct D3DVertexShader *)
-//{
-//    mangled_ppc("?remove_vertex_shader@c_d3d_resource_tracker@@SAJPAUD3DVertexShader@@@Z");
-//};
+long c_d3d_resource_tracker::remove_texture(D3DBaseTexture * texture)
+{
+    long result = remove_resource_helper(texture, m_allocated_textures, &m_num_of_allocated_textures);
+    return result;
+}
 
-//public: static long c_d3d_resource_tracker::remove_pixel_shader(struct D3DPixelShader *)
-//{
-//    mangled_ppc("?remove_pixel_shader@c_d3d_resource_tracker@@SAJPAUD3DPixelShader@@@Z");
-//};
+long c_d3d_resource_tracker::remove_surface(D3DSurface * surface)
+{
+    long result = remove_resource_helper(surface, m_allocated_surfaces, &m_num_of_allocated_surfaces);
+    return result;
+}
 
-//public: static long c_d3d_resource_tracker::remove_vertex_buffer(struct D3DVertexBuffer *)
-//{
-//    mangled_ppc("?remove_vertex_buffer@c_d3d_resource_tracker@@SAJPAUD3DVertexBuffer@@@Z");
-//};
+long c_d3d_resource_tracker::remove_vertex_declaration(D3DVertexDeclaration * declaration)
+{
+    long result = remove_resource_helper(declaration, m_allocated_vertex_declarations, &m_num_of_allocated_vertex_declarations);
+    return result;
+}
 
-//public: static long c_d3d_resource_tracker::remove_index_buffer(struct D3DIndexBuffer *)
-//{
-//    mangled_ppc("?remove_index_buffer@c_d3d_resource_tracker@@SAJPAUD3DIndexBuffer@@@Z");
-//};
+long c_d3d_resource_tracker::release_all_allocated_vertex_shaders(void)
+{
+    long hr = 0;
+    for (long index = 0; index < m_num_of_allocated_vertex_shaders; ++index)
+    {
+        hr |= static_cast<D3DResource *>(m_allocated_d3d_vertex_shaders[index].resource)->Release();
+    }
+    memset(m_allocated_d3d_vertex_shaders, 0, k_max_vertex_shaders * sizeof(void *));
+    m_num_of_allocated_vertex_shaders = 0;
+    return hr;
+}
 
-//public: static long c_d3d_resource_tracker::remove_texture(struct D3DBaseTexture *)
-//{
-//    mangled_ppc("?remove_texture@c_d3d_resource_tracker@@SAJPAUD3DBaseTexture@@@Z");
-//};
+long c_d3d_resource_tracker::release_all_allocated_pixel_shaders(void)
+{
+    long hr = 0;
+    for (long index = 0; index < m_num_of_allocated_pixel_shaders; ++index)
+    {
+        hr |= static_cast<D3DResource *>(m_allocated_d3d_pixel_shaders[index].resource)->Release();
+    }
+    memset(m_allocated_d3d_pixel_shaders, 0, k_max_pixel_shaders * sizeof(void *));
+    m_num_of_allocated_pixel_shaders = 0;
+    return hr;
+}
 
-//public: static long c_d3d_resource_tracker::remove_surface(struct D3DSurface *)
-//{
-//    mangled_ppc("?remove_surface@c_d3d_resource_tracker@@SAJPAUD3DSurface@@@Z");
-//};
+long c_d3d_resource_tracker::release_all_allocated_vertex_buffers(void)
+{
+    long hr = 0;
+    for (long index = 0; index < m_num_of_allocated_vertex_buffers; ++index)
+    {
+        hr |= static_cast<D3DResource *>(m_allocated_d3d_vertex_buffers[index].resource)->Release();
+    }
+    memset(m_allocated_d3d_vertex_buffers, 0, k_max_vertex_buffers * sizeof(void *));
+    m_num_of_allocated_vertex_buffers = 0;
+    return hr;
+}
 
-//public: static long c_d3d_resource_tracker::remove_vertex_declaration(struct D3DVertexDeclaration *)
-//{
-//    mangled_ppc("?remove_vertex_declaration@c_d3d_resource_tracker@@SAJPAUD3DVertexDeclaration@@@Z");
-//};
+long c_d3d_resource_tracker::release_all_allocated_index_buffers(void)
+{
+    long hr = 0;
+    for (long index = 0; index < m_num_of_allocated_index_buffers; ++index)
+    {
+        hr |= static_cast<D3DResource *>(m_allocated_d3d_index_buffers[index].resource)->Release();
+    }
+    memset(m_allocated_d3d_index_buffers, 0, k_max_index_buffers * sizeof(void *));
+    m_num_of_allocated_index_buffers = 0;
+    return hr;
+}
 
-//public: static long c_d3d_resource_tracker::release_all_allocated_vertex_shaders(void)
-//{
-//    mangled_ppc("?release_all_allocated_vertex_shaders@c_d3d_resource_tracker@@SAJXZ");
-//};
+void c_d3d_resource_allocator::set_d3d_device(D3DDevice * device)
+{
+    m_d3d_device_ptr = device;
+}
 
-//public: static long c_d3d_resource_tracker::release_all_allocated_pixel_shaders(void)
-//{
-//    mangled_ppc("?release_all_allocated_pixel_shaders@c_d3d_resource_tracker@@SAJXZ");
-//};
+long c_d3d_resource_allocator::create_d3d_vertex_buffer(
+    unsigned int length,
+    unsigned long usage,
+    unsigned long fvf,
+    unsigned long pool,
+    D3DVertexBuffer ** out_buffer,
+    void ** shared_handle)
+{
+    long hr = S_OK;
+    if (m_d3d_device_ptr != NULL)
+    {
+        hr = m_d3d_device_ptr->CreateVertexBuffer(length, usage, fvf, static_cast<D3DPOOL>(pool), out_buffer, shared_handle);
+        if (hr >= 0)
+        {
+            c_d3d_resource_tracker::add_vertex_buffer(*out_buffer);
+        }
+        else
+        {
+            static volatile long category = -1;
+            s_event_properties properties = { _event_critical, 0, category };
+            c_event_wrapper event_wrapper(&properties);
+            if (event_query(&properties))
+            {
+                long event_id = event_wrapper.process("create_d3d_vertex_buffer failed");
+                if (properties.category_index == -1)
+                {
+                    event_store_category(event_id, &category);
+                }
+            }
+        }
+    }
+    return hr;
+}
 
-//public: static long c_d3d_resource_tracker::release_all_allocated_vertex_buffers(void)
-//{
-//    mangled_ppc("?release_all_allocated_vertex_buffers@c_d3d_resource_tracker@@SAJXZ");
-//};
+long c_d3d_resource_allocator::create_d3d_index_buffer(
+    unsigned int length,
+    unsigned long usage,
+    _D3DFORMAT format,
+    unsigned long pool,
+    D3DIndexBuffer ** out_buffer,
+    void ** shared_handle)
+{
+    long hr = S_OK;
+    if (m_d3d_device_ptr != NULL)
+    {
+        hr = m_d3d_device_ptr->CreateIndexBuffer(length, usage, format, static_cast<D3DPOOL>(pool), out_buffer, shared_handle);
+        if (hr >= 0)
+        {
+            c_d3d_resource_tracker::add_index_buffer(*out_buffer);
+        }
+        else
+        {
+            static volatile long category = -1;
+            s_event_properties properties = { _event_critical, 0, category };
+            c_event_wrapper event_wrapper(&properties);
+            if (event_query(&properties))
+            {
+                long event_id = event_wrapper.process("create_d3d_index_buffer failed");
+                if (properties.category_index == -1)
+                {
+                    event_store_category(event_id, &category);
+                }
+            }
+        }
+    }
+    return hr;
+}
 
-//public: static long c_d3d_resource_tracker::release_all_allocated_index_buffers(void)
-//{
-//    mangled_ppc("?release_all_allocated_index_buffers@c_d3d_resource_tracker@@SAJXZ");
-//};
+long c_d3d_resource_allocator::create_vertex_shader(unsigned long const * function, D3DVertexShader ** out_shader)
+{
+    long hr = S_OK;
+    if (m_d3d_device_ptr != NULL)
+    {
+        hr = m_d3d_device_ptr->CreateVertexShader(function, out_shader);
+        if (hr >= 0)
+        {
+            c_d3d_resource_tracker::add_vertex_shader(*out_shader);
+        }
+        else
+        {
+            static volatile long category = -1;
+            s_event_properties properties = { _event_error, 0, category };
+            c_event_wrapper event_wrapper(&properties);
+            if (event_query(&properties))
+            {
+                long event_id = event_wrapper.process("create_vertex_shader failed");
+                if (properties.category_index == -1)
+                {
+                    event_store_category(event_id, &category);
+                }
+            }
+        }
+    }
+    return hr;
+}
 
-//public: static void c_d3d_resource_allocator::set_d3d_device(struct D3DDevice *)
-//{
-//    mangled_ppc("?set_d3d_device@c_d3d_resource_allocator@@SAXPAUD3DDevice@@@Z");
-//};
+long c_d3d_resource_allocator::create_pixel_shader(unsigned long const * function, D3DPixelShader ** out_shader)
+{
+    long hr = S_OK;
+    if (m_d3d_device_ptr != NULL)
+    {
+        hr = m_d3d_device_ptr->CreatePixelShader(function, out_shader);
+        if (hr >= 0)
+        {
+            c_d3d_resource_tracker::add_pixel_shader(*out_shader);
+        }
+        else
+        {
+            static volatile long category = -1;
+            s_event_properties properties = { _event_error, 0, category };
+            c_event_wrapper event_wrapper(&properties);
+            if (event_query(&properties))
+            {
+                long event_id = event_wrapper.process("create_pixel_shader failed");
+                if (properties.category_index == -1)
+                {
+                    event_store_category(event_id, &category);
+                }
+            }
+        }
+    }
+    return hr;
+}
 
-//public: static long c_d3d_resource_allocator::create_d3d_vertex_buffer(unsigned int, unsigned long, unsigned long, unsigned long, struct D3DVertexBuffer **, void **)
-//{
-//    mangled_ppc("?create_d3d_vertex_buffer@c_d3d_resource_allocator@@SAJIKKKPAPAUD3DVertexBuffer@@PAPAX@Z");
-//};
+long c_d3d_resource_allocator::create_vertex_declaration(_D3DVERTEXELEMENT9 const * elements, D3DVertexDeclaration ** out_declaration)
+{
+    long hr = S_OK;
+    if (m_d3d_device_ptr != NULL)
+    {
+        hr = m_d3d_device_ptr->CreateVertexDeclaration(elements, out_declaration);
+        if (hr >= 0)
+        {
+            c_d3d_resource_tracker::add_vertex_declaration(*out_declaration);
+        }
+        else
+        {
+            static volatile long category = -1;
+            s_event_properties properties = { _event_error, 0, category };
+            c_event_wrapper event_wrapper(&properties);
+            if (event_query(&properties))
+            {
+                long event_id = event_wrapper.process("create_vertex_declaration failed");
+                if (properties.category_index == -1)
+                {
+                    event_store_category(event_id, &category);
+                }
+            }
+        }
+    }
+    return hr;
+}
 
-//public: static long c_d3d_resource_allocator::create_d3d_index_buffer(unsigned int, unsigned long, enum _D3DFORMAT, unsigned long, struct D3DIndexBuffer **, void **)
-//{
-//    mangled_ppc("?create_d3d_index_buffer@c_d3d_resource_allocator@@SAJIKW4_D3DFORMAT@@KPAPAUD3DIndexBuffer@@PAPAX@Z");
-//};
+void * allocate_d3d_memory_tracked(unsigned long size, char const * description)
+{
+    void * memory = allocate_contiguous_memory_tracked_verbose(
+        size,
+        NULL,
+        NONE,
+        1028,
+        1,
+        __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__,
+        396,
+        "D3D",
+        description,
+        NULL);
+    if (memory == NULL)
+    {
+        static volatile long category = -1;
+        s_event_properties properties = { _event_critical, 0, category };
+        if (event_query(&properties))
+        {
+            long event_id = event_process(&properties, "vwarn: '%s'", "allocate_d3d_memory_tracked failed");
+            if (properties.category_index == -1)
+            {
+                event_store_category(event_id, &category);
+            }
+        }
+        if (assert_is_debugger_present())
+        {
+            __debugbreak();
+        }
+    }
+    return memory;
+}
 
-//public: static long c_d3d_resource_allocator::create_vertex_shader(unsigned long const *, struct D3DVertexShader **)
-//{
-//    mangled_ppc("?create_vertex_shader@c_d3d_resource_allocator@@SAJPBKPAPAUD3DVertexShader@@@Z");
-//};
+void free_d3d_memory_tracked(void * address)
+{
+    free_contiguous_memory_tracked_verbose(address, __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 406);
+}
 
-//public: static long c_d3d_resource_allocator::create_pixel_shader(unsigned long const *, struct D3DPixelShader **)
-//{
-//    mangled_ppc("?create_pixel_shader@c_d3d_resource_allocator@@SAJPBKPAPAUD3DPixelShader@@@Z");
-//};
+long c_d3d_resource_allocator::create_texture(
+    unsigned int width,
+    unsigned int height,
+    unsigned int levels,
+    unsigned long usage,
+    _D3DFORMAT format,
+    unsigned long pool,
+    D3DTexture ** out_texture,
+    unsigned long * out_size,
+    unsigned char * preallocated_memory,
+    unsigned long flags)
+{
+    long hr = S_OK;
+    bool external_memory = (flags & 1) != 0;
+    bool cpu_cached = external_memory && (flags & 2) == 0;
+    unsigned long xg_usage = cpu_cached ? D3DUSAGE_CPU_CACHED_MEMORY : usage;
+    xg_usage |= D3DUSAGE_RUNCOMMANDBUFFER_TIMESTAMP;
+    D3DTexture * result_texture = new (__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 437, _operator_dummy) D3DTexture;
+    unsigned int allocation_size = XGSetTextureHeader(width, height, levels, xg_usage, format, static_cast<D3DPOOL>(pool), 0, NONE, 0, result_texture, NULL, NULL);
+    if (allocation_size > 0)
+    {
+        void * data = external_memory ? preallocated_memory : allocate_d3d_memory_tracked(allocation_size, "2d texture");
+        if (data != NULL)
+        {
+            XGOffsetResourceAddress(result_texture, data);
+            if (out_size != NULL)
+            {
+                *out_size = allocation_size;
+            }
+            if (!external_memory && preallocated_memory != NULL)
+            {
+                memcpy(data, preallocated_memory, allocation_size);
+            }
+            c_d3d_resource_tracker::add_texture(result_texture);
+            *out_texture = result_texture;
+        }
+        else
+        {
+            if (false)
+            {
+                static volatile long category = -1;
+                s_event_properties properties = { _event_critical, 0, category };
+                if (event_query(&properties))
+                {
+                    long event_id = event_process(&properties, "vwarn: '%s'", "texture memory allocation failed");
+                    if (properties.category_index == -1)
+                    {
+                        event_store_category(event_id, &category);
+                    }
+                }
+                if (assert_is_debugger_present())
+                {
+                    __debugbreak();
+                }
+            }
+        }
+    }
+    return hr;
+}
 
-//public: static long c_d3d_resource_allocator::create_vertex_declaration(struct _D3DVERTEXELEMENT9const *, struct D3DVertexDeclaration **)
-//{
-//    mangled_ppc("?create_vertex_declaration@c_d3d_resource_allocator@@SAJPBU_D3DVERTEXELEMENT9@@PAPAUD3DVertexDeclaration@@@Z");
-//};
+long c_d3d_resource_allocator::create_cube_texture(
+    unsigned int edge_length,
+    unsigned int levels,
+    unsigned long usage,
+    _D3DFORMAT format,
+    unsigned long pool,
+    D3DCubeTexture ** out_texture,
+    unsigned long * out_size,
+    unsigned char * preallocated_memory,
+    unsigned long flags)
+{
+    long hr = S_OK;
+    bool external_memory = (flags & 1) != 0;
+    unsigned long xg_usage = external_memory ? D3DUSAGE_CPU_CACHED_MEMORY : usage;
+    xg_usage |= D3DUSAGE_RUNCOMMANDBUFFER_TIMESTAMP;
+    D3DCubeTexture * result_texture = new (__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 492, _operator_dummy) D3DCubeTexture;
+    unsigned int allocation_size = XGSetCubeTextureHeader(edge_length, levels, xg_usage, format, static_cast<D3DPOOL>(pool), 0, NONE, result_texture, NULL, NULL);
+    if (allocation_size > 0)
+    {
+        external_memory = (flags & 1) != 0;
+        void * data = external_memory ? preallocated_memory : allocate_d3d_memory_tracked(allocation_size, "cube texture");
+        if (data != NULL)
+        {
+            XGOffsetResourceAddress(result_texture, data);
+            if (out_size != NULL)
+            {
+                *out_size = allocation_size;
+            }
+            if (!external_memory && preallocated_memory != NULL)
+            {
+                memcpy(data, preallocated_memory, allocation_size);
+            }
+            c_d3d_resource_tracker::add_texture(result_texture);
+            *out_texture = result_texture;
+        }
+        else
+        {
+            if (false)
+            {
+                static volatile long category = -1;
+                s_event_properties properties = { _event_critical, 0, category };
+                if (event_query(&properties))
+                {
+                    long event_id = event_process(&properties, "vwarn: '%s'", "texture memory allocation failed");
+                    if (properties.category_index == -1)
+                    {
+                        event_store_category(event_id, &category);
+                    }
+                }
+                if (assert_is_debugger_present())
+                {
+                    __debugbreak();
+                }
+            }
+        }
+    }
+    return hr;
+}
 
-//public: static long c_d3d_resource_allocator::create_texture(unsigned int, unsigned int, unsigned int, unsigned long, enum _D3DFORMAT, unsigned long, struct D3DTexture **, unsigned long *, unsigned char *, unsigned long)
-//{
-//    mangled_ppc("?create_texture@c_d3d_resource_allocator@@SAJIIIKW4_D3DFORMAT@@KPAPAUD3DTexture@@PAKPAEK@Z");
-//};
+long c_d3d_resource_allocator::create_volume_texture(
+    unsigned int width,
+    unsigned int height,
+    unsigned int depth,
+    unsigned int levels,
+    unsigned long usage,
+    _D3DFORMAT format,
+    unsigned long pool,
+    D3DVolumeTexture ** out_texture,
+    unsigned long * out_size,
+    unsigned char * preallocated_memory,
+    unsigned long flags)
+{
+    long hr = S_OK;
+    bool external_memory = (flags & 1) != 0;
+    unsigned long xg_usage = external_memory ? D3DUSAGE_CPU_CACHED_MEMORY : usage;
+    xg_usage |= D3DUSAGE_RUNCOMMANDBUFFER_TIMESTAMP;
+    D3DVolumeTexture * result_texture = new (__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 552, _operator_dummy) D3DVolumeTexture;
+    unsigned int allocation_size = XGSetVolumeTextureHeader(width, height, depth, levels, xg_usage, format, static_cast<D3DPOOL>(pool), 0, NONE, result_texture, NULL, NULL);
+    if (allocation_size > 0)
+    {
+        external_memory = (flags & 1) != 0;
+        void * data = external_memory ? preallocated_memory : allocate_d3d_memory_tracked(allocation_size, "volume texture");
+        if (data != NULL)
+        {
+            XGOffsetResourceAddress(result_texture, data);
+            if (out_size != NULL)
+            {
+                *out_size = allocation_size;
+            }
+            if (!external_memory && preallocated_memory != NULL)
+            {
+                memcpy(data, preallocated_memory, allocation_size);
+            }
+            c_d3d_resource_tracker::add_texture(result_texture);
+            *out_texture = result_texture;
+        }
+        else
+        {
+            if (false)
+            {
+                static volatile long category = -1;
+                s_event_properties properties = { _event_critical, 0, category };
+                if (event_query(&properties))
+                {
+                    long event_id = event_process(&properties, "vwarn: '%s'", "texture memory allocation failed");
+                    if (properties.category_index == -1)
+                    {
+                        event_store_category(event_id, &category);
+                    }
+                }
+                if (assert_is_debugger_present())
+                {
+                    __debugbreak();
+                }
+            }
+        }
+    }
+    return hr;
+}
 
-//void * allocate_d3d_memory_tracked(unsigned long, char const *)
-//{
-//    mangled_ppc("?allocate_d3d_memory_tracked@@YAPAXKPBD@Z");
-//};
+long c_d3d_resource_allocator::create_depth_stencil_surface(
+    unsigned int width,
+    unsigned int height,
+    _D3DFORMAT format,
+    _D3DMULTISAMPLE_TYPE multi_sample,
+    unsigned long multi_sample_quality,
+    int discard,
+    D3DSurface ** out_surface,
+    void const * parameters)
+{
+    long hr = S_OK;
+    if (m_d3d_device_ptr != NULL)
+    {
+        hr = m_d3d_device_ptr->CreateDepthStencilSurface(
+            width,
+            height,
+            format,
+            multi_sample,
+            multi_sample_quality,
+            discard,
+            out_surface,
+            static_cast<D3DSURFACE_PARAMETERS const *>(parameters));
+        if (hr >= 0)
+        {
+            c_d3d_resource_tracker::add_surface(*out_surface);
+        }
+    }
+    return hr;
+}
 
-//public: static long c_d3d_resource_allocator::create_cube_texture(unsigned int, unsigned int, unsigned long, enum _D3DFORMAT, unsigned long, struct D3DCubeTexture **, unsigned long *, unsigned char *, unsigned long)
-//{
-//    mangled_ppc("?create_cube_texture@c_d3d_resource_allocator@@SAJIIKW4_D3DFORMAT@@KPAPAUD3DCubeTexture@@PAKPAEK@Z");
-//};
+long c_d3d_resource_allocator::create_render_target(
+    unsigned int width,
+    unsigned int height,
+    _D3DFORMAT format,
+    _D3DMULTISAMPLE_TYPE multi_sample,
+    unsigned long multi_sample_quality,
+    int lockable,
+    D3DSurface ** out_surface,
+    void const * parameters)
+{
+    long hr = S_OK;
+    if (m_d3d_device_ptr != NULL)
+    {
+        hr = m_d3d_device_ptr->CreateRenderTarget(
+            width,
+            height,
+            format,
+            multi_sample,
+            multi_sample_quality,
+            lockable,
+            out_surface,
+            static_cast<D3DSURFACE_PARAMETERS const *>(parameters));
+        if (hr >= 0)
+        {
+            c_d3d_resource_tracker::add_surface(*out_surface);
+        }
+    }
+    return hr;
+}
 
-//public: static long c_d3d_resource_allocator::create_volume_texture(unsigned int, unsigned int, unsigned int, unsigned int, unsigned long, enum _D3DFORMAT, unsigned long, struct D3DVolumeTexture **, unsigned long *, unsigned char *, unsigned long)
-//{
-//    mangled_ppc("?create_volume_texture@c_d3d_resource_allocator@@SAJIIIIKW4_D3DFORMAT@@KPAPAUD3DVolumeTexture@@PAKPAEK@Z");
-//};
+long c_d3d_resource_allocator::create_array_texture(
+    unsigned int width,
+    unsigned int height,
+    unsigned int array_size,
+    unsigned int levels,
+    unsigned long usage,
+    _D3DFORMAT format,
+    unsigned long pool,
+    D3DArrayTexture ** out_texture,
+    unsigned long * out_size,
+    unsigned char * preallocated_memory,
+    unsigned long flags)
+{
+    long hr = S_OK;
+    D3DArrayTexture * result_texture = new (__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 652, _operator_dummy) D3DArrayTexture;
+    unsigned long xg_usage = usage;
+    xg_usage |= D3DUSAGE_RUNCOMMANDBUFFER_TIMESTAMP;
+    unsigned int allocation_size = XGSetArrayTextureHeader(width, height, array_size, levels, xg_usage, format, static_cast<D3DPOOL>(pool), 0, NONE, 0, result_texture, NULL, NULL);
+    if (allocation_size > 0)
+    {
+        bool external_memory = (flags & 1) != 0;
+        void * data = external_memory ? preallocated_memory : allocate_d3d_memory_tracked(allocation_size, "array texture");
+        if (data != NULL)
+        {
+            XGOffsetResourceAddress(result_texture, data);
+            if (out_size != NULL)
+            {
+                *out_size = allocation_size;
+            }
+            if (!external_memory && preallocated_memory != NULL)
+            {
+                memcpy(data, preallocated_memory, allocation_size);
+            }
+            c_d3d_resource_tracker::add_texture(result_texture);
+            *out_texture = result_texture;
+        }
+        else
+        {
+            if (false)
+            {
+                static volatile long category = -1;
+                s_event_properties properties = { _event_critical, 0, category };
+                if (event_query(&properties))
+                {
+                    long event_id = event_process(&properties, "vwarn: '%s'", "texture memory allocation failed");
+                    if (properties.category_index == -1)
+                    {
+                        event_store_category(event_id, &category);
+                    }
+                }
+                if (assert_is_debugger_present())
+                {
+                    __debugbreak();
+                }
+            }
+        }
+    }
+    return hr;
+}
 
-//public: static long c_d3d_resource_allocator::create_depth_stencil_surface(unsigned int, unsigned int, enum _D3DFORMAT, enum _D3DMULTISAMPLE_TYPE, unsigned long, int, struct D3DSurface **, void const *)
-//{
-//    mangled_ppc("?create_depth_stencil_surface@c_d3d_resource_allocator@@SAJIIW4_D3DFORMAT@@W4_D3DMULTISAMPLE_TYPE@@KHPAPAUD3DSurface@@PBX@Z");
-//};
+long c_d3d_resource_allocator::create_off_screen_plain_surface(
+    unsigned int width,
+    unsigned int height,
+    _D3DFORMAT format,
+    D3DSurface ** out_surface)
+{
+    return S_OK;
+}
 
-//public: static long c_d3d_resource_allocator::create_render_target(unsigned int, unsigned int, enum _D3DFORMAT, enum _D3DMULTISAMPLE_TYPE, unsigned long, int, struct D3DSurface **, void const *)
-//{
-//    mangled_ppc("?create_render_target@c_d3d_resource_allocator@@SAJIIW4_D3DFORMAT@@W4_D3DMULTISAMPLE_TYPE@@KHPAPAUD3DSurface@@PBX@Z");
-//};
+void c_d3d_resource_allocator::verify_d3d_resource_is_unlocked(D3DResource * d3d_resource)
+{
+    assert_tag_debug_untracked_jul_11_2011(883, !d3d_resource_is_locked_volatile(d3d_resource));
+}
 
-//public: static long c_d3d_resource_allocator::create_array_texture(unsigned int, unsigned int, unsigned int, unsigned int, unsigned long, enum _D3DFORMAT, unsigned long, struct D3DArrayTexture **, unsigned long *, unsigned char *, unsigned long)
-//{
-//    mangled_ppc("?create_array_texture@c_d3d_resource_allocator@@SAJIIIIKW4_D3DFORMAT@@KPAPAUD3DArrayTexture@@PAKPAEK@Z");
-//};
+long c_d3d_resource_allocator::release_d3d_vertex_buffer(D3DVertexBuffer * buffer)
+{
+    long hr = S_OK;
+    if (buffer != NULL)
+    {
+        verify_d3d_resource_is_unlocked(buffer);
+        long remaining = c_d3d_resource_tracker::remove_vertex_buffer(buffer);
+        if (remaining == NONE)
+        {
+            static volatile long category = -1;
+            s_event_properties properties = { _event_warning, 0, category };
+            c_event_wrapper event_wrapper(&properties);
+            if (event_query(&properties))
+            {
+                long event_id = event_wrapper.process("vertex buffer %x not found in resource tracker", buffer);
+                if (properties.category_index == -1)
+                {
+                    event_store_category(event_id, &category);
+                }
+            }
+        }
+        hr = buffer->Release();
+    }
+    return hr;
+}
 
-//public: static long c_d3d_resource_allocator::create_off_screen_plain_surface(unsigned int, unsigned int, enum _D3DFORMAT, struct D3DSurface **)
-//{
-//    mangled_ppc("?create_off_screen_plain_surface@c_d3d_resource_allocator@@SAJIIW4_D3DFORMAT@@PAPAUD3DSurface@@@Z");
-//};
+long c_d3d_resource_allocator::release_d3d_index_buffer(D3DIndexBuffer * buffer)
+{
+    long hr = S_OK;
+    if (buffer != NULL)
+    {
+        verify_d3d_resource_is_unlocked(buffer);
+        long remaining = c_d3d_resource_tracker::remove_index_buffer(buffer);
+        if (remaining == NONE)
+        {
+            static volatile long category = -1;
+            s_event_properties properties = { _event_warning, 0, category };
+            c_event_wrapper event_wrapper(&properties);
+            if (event_query(&properties))
+            {
+                long event_id = event_wrapper.process("index buffer %x not found in resource tracker", buffer);
+                if (properties.category_index == -1)
+                {
+                    event_store_category(event_id, &category);
+                }
+            }
+        }
+        hr = buffer->Release();
+    }
+    return hr;
+}
 
-//public: static void c_d3d_resource_allocator::verify_d3d_resource_is_unlocked(struct D3DResource *)
-//{
-//    mangled_ppc("?verify_d3d_resource_is_unlocked@c_d3d_resource_allocator@@SAXPAUD3DResource@@@Z");
-//};
+long c_d3d_resource_allocator::release_vertex_shader(D3DVertexShader * shader)
+{
+    long hr = S_OK;
+    if (shader != NULL)
+    {
+        verify_d3d_resource_is_unlocked(shader);
+        long remaining = c_d3d_resource_tracker::remove_vertex_shader(shader);
+        if (remaining == NONE)
+        {
+            static volatile long category = -1;
+            s_event_properties properties = { _event_warning, 0, category };
+            c_event_wrapper event_wrapper(&properties);
+            if (event_query(&properties))
+            {
+                long event_id = event_wrapper.process("vertex shader %x not found in resource tracker", shader);
+                if (properties.category_index == -1)
+                {
+                    event_store_category(event_id, &category);
+                }
+            }
+        }
+        hr = shader->Release();
+    }
+    return hr;
+}
 
-//public: static long c_d3d_resource_allocator::release_d3d_vertex_buffer(struct D3DVertexBuffer *)
-//{
-//    mangled_ppc("?release_d3d_vertex_buffer@c_d3d_resource_allocator@@SAJPAUD3DVertexBuffer@@@Z");
-//};
+long c_d3d_resource_allocator::release_pixel_shader(D3DPixelShader * shader)
+{
+    long hr = S_OK;
+    if (shader != NULL)
+    {
+        verify_d3d_resource_is_unlocked(shader);
+        long remaining = c_d3d_resource_tracker::remove_pixel_shader(shader);
+        if (remaining == NONE)
+        {
+            static volatile long category = -1;
+            s_event_properties properties = { _event_warning, 0, category };
+            c_event_wrapper event_wrapper(&properties);
+            if (event_query(&properties))
+            {
+                long event_id = event_wrapper.process("pixel shader %x not found in resource tracker", shader);
+                if (properties.category_index == -1)
+                {
+                    event_store_category(event_id, &category);
+                }
+            }
+        }
+        hr = shader->Release();
+    }
+    return hr;
+}
 
-//public: static long c_d3d_resource_allocator::release_d3d_index_buffer(struct D3DIndexBuffer *)
-//{
-//    mangled_ppc("?release_d3d_index_buffer@c_d3d_resource_allocator@@SAJPAUD3DIndexBuffer@@@Z");
-//};
+long c_d3d_resource_allocator::release_texture(D3DBaseTexture * texture, bool release_physical_memory)
+{
+    long hr = S_OK;
+    if (texture != NULL)
+    {
+        verify_d3d_resource_is_unlocked(texture);
+        long remaining = c_d3d_resource_tracker::remove_texture(texture);
+        if (remaining == NONE)
+        {
+            static volatile long category = -1;
+            s_event_properties properties = { _event_warning, 0, category };
+            c_event_wrapper event_wrapper(&properties);
+            if (event_query(&properties))
+            {
+                long event_id = event_wrapper.process("texture %x not found in resource tracker", texture);
+                if (properties.category_index == -1)
+                {
+                    event_store_category(event_id, &category);
+                }
+            }
+        }
+        if ((texture->Common & D3DCOMMON_D3DCREATED) == 0)
+        {
+            if (release_physical_memory)
+            {
+                D3DBaseTexture * base_texture = texture;
+                void * physical_address = reinterpret_cast<void *>(base_texture->Format.BaseAddress << 12);
+                free_d3d_memory_tracked(physical_address);
+            }
+            delete texture;
+        }
+        else
+        {
+            hr = texture->Release();
+        }
+    }
+    return hr;
+}
 
-//public: static long c_d3d_resource_allocator::release_vertex_shader(struct D3DVertexShader *)
-//{
-//    mangled_ppc("?release_vertex_shader@c_d3d_resource_allocator@@SAJPAUD3DVertexShader@@@Z");
-//};
+long c_d3d_resource_allocator::release_vertex_declaration(D3DVertexDeclaration * declaration)
+{
+    long hr = S_OK;
+    if (declaration != NULL)
+    {
+        verify_d3d_resource_is_unlocked(declaration);
+        long remaining = c_d3d_resource_tracker::remove_vertex_declaration(declaration);
+        if (remaining == NONE)
+        {
+            static volatile long category = -1;
+            s_event_properties properties = { _event_warning, 0, category };
+            c_event_wrapper event_wrapper(&properties);
+            if (event_query(&properties))
+            {
+                long event_id = event_wrapper.process("vertex declaration %x not found in resource tracker", declaration);
+                if (properties.category_index == -1)
+                {
+                    event_store_category(event_id, &category);
+                }
+            }
+        }
+        hr = declaration->Release();
+    }
+    return hr;
+}
 
-//public: static long c_d3d_resource_allocator::release_pixel_shader(struct D3DPixelShader *)
-//{
-//    mangled_ppc("?release_pixel_shader@c_d3d_resource_allocator@@SAJPAUD3DPixelShader@@@Z");
-//};
+long c_d3d_resource_allocator::release_surface(D3DSurface * surface)
+{
+    long hr = S_OK;
+    if (surface != NULL)
+    {
+        verify_d3d_resource_is_unlocked(surface);
+        c_d3d_resource_tracker::remove_surface(surface);
+        hr = surface->Release();
+    }
+    return hr;
+}
 
-//public: static long c_d3d_resource_allocator::release_texture(struct D3DBaseTexture *, bool)
-//{
-//    mangled_ppc("?release_texture@c_d3d_resource_allocator@@SAJPAUD3DBaseTexture@@_N@Z");
-//};
+long c_d3d_resource_tracker::release_all_allocated_surfaces(void)
+{
+    long hr = 0;
+    for (long index = 0; index < m_num_of_allocated_surfaces; ++index)
+    {
+        hr |= static_cast<D3DResource *>(m_allocated_surfaces[index].resource)->Release();
+    }
+    memset(m_allocated_surfaces, 0, k_max_surfaces * sizeof(void *));
+    m_num_of_allocated_surfaces = 0;
+    return hr;
+}
 
-//void free_d3d_memory_tracked(void *)
-//{
-//    mangled_ppc("?free_d3d_memory_tracked@@YAXPAX@Z");
-//};
+long c_d3d_resource_tracker::release_all_allocated_textures(void)
+{
+    long hr = 0;
+    for (long index = 0; index < m_num_of_allocated_textures; ++index)
+    {
+        hr |= static_cast<D3DResource *>(m_allocated_textures[index].resource)->Release();
+    }
+    memset(m_allocated_textures, 0, k_max_textures * sizeof(void *));
+    m_num_of_allocated_textures = 0;
+    return hr;
+}
 
-//public: static long c_d3d_resource_allocator::release_vertex_declaration(struct D3DVertexDeclaration *)
-//{
-//    mangled_ppc("?release_vertex_declaration@c_d3d_resource_allocator@@SAJPAUD3DVertexDeclaration@@@Z");
-//};
+long c_d3d_resource_tracker::release_all_allocated_vertex_declarations(void)
+{
+    long hr = 0;
+    for (long index = 0; index < m_num_of_allocated_vertex_declarations; ++index)
+    {
+        hr |= static_cast<D3DResource *>(m_allocated_vertex_declarations[index].resource)->Release();
+    }
+    memset(m_allocated_vertex_declarations, 0, k_max_vertex_declarations * sizeof(void *));
+    m_num_of_allocated_vertex_declarations = 0;
+    return hr;
+}
 
-//public: static long c_d3d_resource_allocator::release_surface(struct D3DSurface *)
-//{
-//    mangled_ppc("?release_surface@c_d3d_resource_allocator@@SAJPAUD3DSurface@@@Z");
-//};
+void c_d3d_resource_tracker::get_allocated_resource_counts(
+    long * out_vertex_shaders,
+    long * out_pixel_shaders,
+    long * out_vertex_buffers,
+    long * out_index_buffers,
+    long * out_surfaces,
+    long * out_textures,
+    long * out_vertex_declarations)
+{
+    if (out_vertex_shaders != NULL)
+    {
+        *out_vertex_shaders = m_num_of_allocated_vertex_shaders;
+    }
+    if (out_pixel_shaders != NULL)
+    {
+        *out_pixel_shaders = m_num_of_allocated_pixel_shaders;
+    }
+    if (out_vertex_buffers != NULL)
+    {
+        *out_vertex_buffers = m_num_of_allocated_vertex_buffers;
+    }
+    if (out_index_buffers != NULL)
+    {
+        *out_index_buffers = m_num_of_allocated_index_buffers;
+    }
+    if (out_surfaces != NULL)
+    {
+        *out_surfaces = m_num_of_allocated_surfaces;
+    }
+    if (out_textures != NULL)
+    {
+        *out_textures = m_num_of_allocated_textures;
+    }
+    if (out_vertex_declarations != NULL)
+    {
+        *out_vertex_declarations = m_num_of_allocated_vertex_declarations;
+    }
+}
 
-//public: static long c_d3d_resource_tracker::release_all_allocated_surfaces(void)
-//{
-//    mangled_ppc("?release_all_allocated_surfaces@c_d3d_resource_tracker@@SAJXZ");
-//};
+void d3d_resource_tracker_output_allocated_resource_counts(void)
+{
+    long vertex_shaders = NONE;
+    long pixel_shaders = NONE;
+    long vertex_buffers = NONE;
+    long index_buffers = NONE;
+    long surfaces = NONE;
+    long textures = NONE;
+    long vertex_declarations = NONE;
+    c_d3d_resource_tracker::get_allocated_resource_counts(
+        &vertex_shaders,
+        &pixel_shaders,
+        &vertex_buffers,
+        &index_buffers,
+        &surfaces,
+        &textures,
+        &vertex_declarations);
+    if (vertex_shaders == 0 &&
+        pixel_shaders == 0 &&
+        vertex_buffers == 0 &&
+        index_buffers == 0 &&
+        surfaces == 0 &&
+        textures == 0 &&
+        vertex_declarations == 0)
+    {
+        static volatile long category = -1;
+        s_event_properties properties = { _event_message, 0, category };
+        c_event_wrapper event_wrapper(&properties);
+        if (event_query(&properties))
+        {
+            long event_id = event_wrapper.process("RESOURCES released all!\n");
+            if (properties.category_index == -1)
+            {
+                event_store_category(event_id, &category);
+            }
+        }
+        return;
+    }
+    {
+        static volatile long category = -1;
+        s_event_properties properties = { _event_warning, 0, category };
+        c_event_wrapper event_wrapper(&properties);
+        if (event_query(&properties))
+        {
+            long event_id = event_wrapper.process("RESOURCES:            COUNT:\n");
+            if (properties.category_index == -1)
+            {
+                event_store_category(event_id, &category);
+            }
+        }
+    }
+    {
+        static volatile long category = -1;
+        s_event_properties properties = { _event_warning, 0, category };
+        c_event_wrapper event_wrapper(&properties);
+        if (event_query(&properties))
+        {
+            long event_id = event_wrapper.process("vertex_shaders        %d\n", vertex_shaders);
+            if (properties.category_index == -1)
+            {
+                event_store_category(event_id, &category);
+            }
+        }
+    }
+    {
+        static volatile long category = -1;
+        s_event_properties properties = { _event_warning, 0, category };
+        c_event_wrapper event_wrapper(&properties);
+        if (event_query(&properties))
+        {
+            long event_id = event_wrapper.process("pixel_shaders         %d\n", pixel_shaders);
+            if (properties.category_index == -1)
+            {
+                event_store_category(event_id, &category);
+            }
+        }
+    }
+    {
+        static volatile long category = -1;
+        s_event_properties properties = { _event_warning, 0, category };
+        c_event_wrapper event_wrapper(&properties);
+        if (event_query(&properties))
+        {
+            long event_id = event_wrapper.process("vertex_buffers        %d\n", vertex_buffers);
+            if (properties.category_index == -1)
+            {
+                event_store_category(event_id, &category);
+            }
+        }
+    }
+    {
+        static volatile long category = -1;
+        s_event_properties properties = { _event_warning, 0, category };
+        c_event_wrapper event_wrapper(&properties);
+        if (event_query(&properties))
+        {
+            long event_id = event_wrapper.process("index_buffers         %d\n", index_buffers);
+            if (properties.category_index == -1)
+            {
+                event_store_category(event_id, &category);
+            }
+        }
+    }
+    {
+        static volatile long category = -1;
+        s_event_properties properties = { _event_warning, 0, category };
+        c_event_wrapper event_wrapper(&properties);
+        if (event_query(&properties))
+        {
+            long event_id = event_wrapper.process("surfaces              %d\n", surfaces);
+            if (properties.category_index == -1)
+            {
+                event_store_category(event_id, &category);
+            }
+        }
+    }
+    {
+        static volatile long category = -1;
+        s_event_properties properties = { _event_warning, 0, category };
+        c_event_wrapper event_wrapper(&properties);
+        if (event_query(&properties))
+        {
+            long event_id = event_wrapper.process("textures              %d\n", textures);
+            if (properties.category_index == -1)
+            {
+                event_store_category(event_id, &category);
+            }
+        }
+    }
+    {
+        static volatile long category = -1;
+        s_event_properties properties = { _event_warning, 0, category };
+        c_event_wrapper event_wrapper(&properties);
+        if (event_query(&properties))
+        {
+            long event_id = event_wrapper.process("vertex_declarations   %d\n", vertex_declarations);
+            if (properties.category_index == -1)
+            {
+                event_store_category(event_id, &category);
+            }
+        }
+    }
+    output_message("RESOURCES:            COUNT:\n");
+    output_message("vertex_shaders        %d\n", vertex_shaders);
+    output_message("pixel_shaders         %d\n", pixel_shaders);
+    output_message("vertex_buffers        %d\n", vertex_buffers);
+    output_message("index_buffers         %d\n", index_buffers);
+    output_message("surfaces              %d\n", surfaces);
+    output_message("textures              %d\n", textures);
+    output_message("vertex_declarations   %d\n", vertex_declarations);
+}
 
-//public: static long c_d3d_resource_tracker::release_all_allocated_textures(void)
-//{
-//    mangled_ppc("?release_all_allocated_textures@c_d3d_resource_tracker@@SAJXZ");
-//};
+long c_d3d_resource_allocator::release_all_d3d_resources(void)
+{
+    long hr = S_OK;
+    hr |= c_d3d_resource_tracker::release_all_allocated_vertex_shaders();
+    hr |= c_d3d_resource_tracker::release_all_allocated_pixel_shaders();
+    hr |= c_d3d_resource_tracker::release_all_allocated_vertex_buffers();
+    hr |= c_d3d_resource_tracker::release_all_allocated_index_buffers();
+    hr |= c_d3d_resource_tracker::release_all_allocated_surfaces();
+    hr |= c_d3d_resource_tracker::release_all_allocated_textures();
+    hr |= c_d3d_resource_tracker::release_all_allocated_vertex_declarations();
+    return hr;
+}
 
-//public: static long c_d3d_resource_tracker::release_all_allocated_vertex_declarations(void)
-//{
-//    mangled_ppc("?release_all_allocated_vertex_declarations@c_d3d_resource_tracker@@SAJXZ");
-//};
-
-//public: static void c_d3d_resource_tracker::get_allocated_resource_counts(long *, long *, long *, long *, long *, long *, long *)
-//{
-//    mangled_ppc("?get_allocated_resource_counts@c_d3d_resource_tracker@@SAXPAJ000000@Z");
-//};
-
-//void d3d_resource_tracker_output_allocated_resource_counts(void)
-//{
-//    mangled_ppc("?d3d_resource_tracker_output_allocated_resource_counts@@YAXXZ");
-//};
-
-//public: static long c_d3d_resource_allocator::release_all_d3d_resources(void)
-//{
-//    mangled_ppc("?release_all_d3d_resources@c_d3d_resource_allocator@@SAJXZ");
-//};
-
-//public: long D3DDevice::CreateVertexBuffer(unsigned int, unsigned long, unsigned long, unsigned long, struct D3DVertexBuffer **, void **)
-//{
-//    mangled_ppc("?CreateVertexBuffer@D3DDevice@@QAAJIKKKPAPAUD3DVertexBuffer@@PAPAX@Z");
-//};
-
-//public: long D3DDevice::CreateIndexBuffer(unsigned int, unsigned long, enum _D3DFORMAT, unsigned long, struct D3DIndexBuffer **, void **)
-//{
-//    mangled_ppc("?CreateIndexBuffer@D3DDevice@@QAAJIKW4_D3DFORMAT@@KPAPAUD3DIndexBuffer@@PAPAX@Z");
-//};
-
-//public: long D3DDevice::CreateVertexDeclaration(struct _D3DVERTEXELEMENT9const *, struct D3DVertexDeclaration **)
-//{
-//    mangled_ppc("?CreateVertexDeclaration@D3DDevice@@QAAJPBU_D3DVERTEXELEMENT9@@PAPAUD3DVertexDeclaration@@@Z");
-//};
-
-//public: long D3DDevice::CreateRenderTarget(unsigned int, unsigned int, enum _D3DFORMAT, enum _D3DMULTISAMPLE_TYPE, unsigned long, int, struct D3DSurface **, struct _D3DSURFACE_PARAMETERS const *)
-//{
-//    mangled_ppc("?CreateRenderTarget@D3DDevice@@QAAJIIW4_D3DFORMAT@@W4_D3DMULTISAMPLE_TYPE@@KHPAPAUD3DSurface@@PBU_D3DSURFACE_PARAMETERS@@@Z");
-//};
-
-//public: long D3DDevice::CreateDepthStencilSurface(unsigned int, unsigned int, enum _D3DFORMAT, enum _D3DMULTISAMPLE_TYPE, unsigned long, int, struct D3DSurface **, struct _D3DSURFACE_PARAMETERS const *)
-//{
-//    mangled_ppc("?CreateDepthStencilSurface@D3DDevice@@QAAJIIW4_D3DFORMAT@@W4_D3DMULTISAMPLE_TYPE@@KHPAPAUD3DSurface@@PBU_D3DSURFACE_PARAMETERS@@@Z");
-//};
-
-//public: long D3DDevice::CreateVertexShader(unsigned long const *, struct D3DVertexShader **)
-//{
-//    mangled_ppc("?CreateVertexShader@D3DDevice@@QAAJPBKPAPAUD3DVertexShader@@@Z");
-//};
-
-//public: long D3DDevice::CreatePixelShader(unsigned long const *, struct D3DPixelShader **)
-//{
-//    mangled_ppc("?CreatePixelShader@D3DDevice@@QAAJPBKPAPAUD3DPixelShader@@@Z");
-//};
-
-//void * operator new(unsigned int, char const *, long, enum e_operator_dummy)
-//{
-//    mangled_ppc("??2@YAPAXIPBDJW4e_operator_dummy@@@Z");
-//};
-
+void * operator new(unsigned int size, char const * file, long line, enum e_operator_dummy dummy)
+{
+    return debug_malloc(size, _debug_memory_none, file, line, NONE, NULL, NULL, NULL);
+}

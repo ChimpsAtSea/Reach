@@ -10,9 +10,12 @@
 
 /* ---------- prototypes */
 
+extern void output_debug(char const * format, ...);
+extern void output_debug_string(char const * string);
+extern void output_message(char const * format, ...);
+
 /* ---------- globals */
 
 /* ---------- public code */
 
 #endif // __OUTPUT_GLOBALS_H__
-
