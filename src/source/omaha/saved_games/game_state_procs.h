@@ -6,6 +6,11 @@
 
 /* ---------- constants */
 
+enum e_game_state_proc_flags
+{
+    _flush_networking_bit = 1,
+};
+
 /* ---------- definitions */
 
 /* ---------- prototypes */
@@ -15,4 +20,3 @@
 /* ---------- public code */
 
 #endif // __GAME_STATE_PROCS_H__
-

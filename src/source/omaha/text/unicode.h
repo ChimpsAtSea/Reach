@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern wchar_t * ustrncpy(wchar_t * s1, wchar_t const * s2, long size);
+
 /* ---------- globals */
 
 /* ---------- public code */

@@ -6,9 +6,19 @@
 
 /* ---------- constants */
 
+enum e_block_detection_type
+{
+    _block_detection_type_0 = 0,
+    _block_detection_type_1 = 1,
+    k_block_detection_type_count = 2
+};
+
 /* ---------- definitions */
 
 /* ---------- prototypes */
+
+extern void block_detection_suspend(e_block_detection_type type);
+extern void block_detection_resume(e_block_detection_type type);
 
 /* ---------- globals */
 

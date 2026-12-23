@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+class c_section_thread_timer
+{
+public:
+	c_section_thread_timer(void);
+	void mark(char const * name);
+	unsigned char m_storage[48];
+};
+
 /* ---------- prototypes */
 
 // void scenario_initialize(void);
