@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void player_rewards_notify_network_configuration_changed(void);
+
 /* ---------- globals */
 
 /* ---------- public code */

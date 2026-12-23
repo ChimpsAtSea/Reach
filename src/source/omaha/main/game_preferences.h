@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern void global_preferences_set_qos_maximum_simultaneous_responses(long value);
+
 /* ---------- globals */
 
 /* ---------- public code */
