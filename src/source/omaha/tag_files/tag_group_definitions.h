@@ -45,6 +45,7 @@ class c_tag_group_reporter;
 class c_tag_resource_predictor;
 class c_tag_resource_prediction_collector;
 class c_tag_allocator;
+class c_cache_file_space_marker;
 
 template<typename t_type> class c_basic_buffer;
 
@@ -63,7 +64,24 @@ public:
 
 struct s_tag_data_definition
 {
+    char const *name;
+    unsigned long flags;
+    long alignment_bits;
+    unsigned char unknownC[12];
+    void (*byte_swap_proc)(void *, void *, long, bool);
 
+    c_tag_memory_attributes get_memory_attributes(void) const;
+};
+
+struct s_tag_interop;
+
+class c_tag_interop_vtable_interface
+{
+public:
+    virtual bool has_write_interop_to_cache_file_proc(void) const;
+    virtual bool write_interop_to_cache_file_thunk(long, s_tag_interop const *, s_tag_interop *, s_cache_file_builder_stream_context const *) const;
+    virtual bool has_get_unused_cache_file_space_proc(void) const;
+    virtual void get_unused_cache_file_space_thunk(long, s_tag_interop const *, c_cache_file_space_marker *) const;
 };
 
 template<typename t_type>

@@ -70,6 +70,8 @@ extern void tag_files_predict_load_from_block(class c_tag_files_prediction_manag
 extern void tag_files_predict_load_finished(void);
 extern bool tag_save_to_backend(s_tag_group const *, char const *, s_tag_block *, unsigned long *, class c_tag_alternate_stream_iterator *);
 extern bool tag_load_from_backend(s_tag_block *, s_tag_group const *, char const *, c_load_tag_flag, e_tag_file_open_result *, bool *, unsigned long *, class c_tag_alternate_stream_consumer *);
+extern bool tag_load_new_from_backend(struct s_tag_read_parameters * parameters, class c_tag_file_read_backend * read_backend, class c_tag_file_resource_backend * resource_backend, bool unknown3, e_tag_file_open_result * out_open_result, bool * out_unknown5, unsigned long * out_checksum, s_tag_group const * group, char const * path, s_tag_block * out_block, class c_tag_alternate_stream_consumer * consumer);
+extern bool tag_file_read_into_block(struct s_tag_persist_parameters const * parameters, class c_tag_file_read_interface * read_interface, bool unknown, s_tag_block * out_block);
 extern void tag_files_sync_initialize(void);
 extern void tag_files_sync_dispose(void);
 extern void tag_files_sync_idle(void);
