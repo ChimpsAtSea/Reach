@@ -6,7 +6,18 @@
 
 /* ---------- constants */
 
+enum e_content_item_type
+{
+    k_content_item_type_none = -1,
+    k_content_item_type_count = 8,
+};
+
 /* ---------- definitions */
+
+struct s_content_item_metadata
+{
+    unsigned char m_data[688];
+};
 
 /* ---------- prototypes */
 
@@ -15,4 +26,3 @@
 /* ---------- public code */
 
 #endif // __CONTENT_ITEM_METADATA_H__
-

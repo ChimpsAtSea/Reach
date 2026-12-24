@@ -16,7 +16,7 @@
 #define __FLT_MIN__ 1.175494351e-38f // 0x00800000
 #endif
 
-const float k_degrees_to_radians = 0.0174533f;
+const float k_degrees_to_radians = 0.017453292f;
 const float k_radians_to_degrees = 57.2957802f;
 const float k_real_precision = __FLT_EPSILON__;
 const float k_pi = 3.1415927f;
@@ -482,5 +482,57 @@ extern float magnitude3d(union vector3d const *);
 //{
 //    mangled_ppc("?negate_vector3d@@YAPATvector3d@@PBT1@PAT1@@Z");
 //};
+
+extern bool point_in_sphere(real_point3d const * point, real_point3d const * center, real radius);
+extern vector3d * fast_normalize3d(vector3d * v);
+extern plane3d * plane3d_from_point_and_normal(plane3d * plane, real_point3d const * point, vector3d const * normal);
+extern real fabs(real x);
+extern vector3d * scale_vector3d(vector3d const * v, real scale, vector3d * result);
+extern real point_to_line_distance_squared3d(real_point3d const * point, real_point3d const * line_point, vector3d const * line_direction, real * out_t);
+extern bool fast_vector_intersects_sphere(real_point3d const * origin, vector3d const * ray, real_point3d const * point, real radius);
+extern real arctangent(real y, real x);
+extern real cosine(real angle);
+extern bool point_in_cone3d(real_point3d const * point, real_point3d const * cone_origin, vector3d const * cone_axis, real cone_length, real cone_cos_angle);
+extern vector3d * vector_from_points3d(real_point3d const * a, real_point3d const * b, vector3d * result);
+extern real point_to_line_distance3d(real_point3d const * point, real_point3d const * line_point, vector3d const * line_direction);
+extern vector3d * subtract_vectors3d(vector3d const * a, vector3d const * b, vector3d * result);
+extern vector3d * add_vectors3d(vector3d const * a, vector3d const * b, vector3d * result);
+extern real_point3d * point_from_line3d(real_point3d const * point, vector3d const * vector, real scale, real_point3d * result);
+extern real normalize3d(vector3d * v);
+extern vector3d * cross_product3d(vector3d const * a, vector3d const * b, vector3d * result);
+extern bool point_in_pill2d(real_point2d const * point, real_point2d const * p0, vector2d const * v, real radius);
+extern bool point_in_triangle2d(real_point2d const * point, real_point2d const * p0, real_point2d const * p1, real_point2d const * p2, real * out_u, real * out_v);
+extern bool ray_intersection2d(real_point2d const * origin0, vector2d const * dir0, real_point2d const * origin1, vector2d const * dir1, real * out_t0, real * out_t1);
+extern bool vector_intersects_triangle3d(real_point3d const * origin, vector3d const * ray, real_point3d const * p0, real_point3d const * p1, real_point3d const * p2, real * out_t, real * out_u, real * out_v);
+extern void closest_point_on_line2d(real_point2d const * point, real_point2d const * line_point, vector2d const * line_vector, real_point2d * closest_point, real * out_t);
+extern real point_to_line_distance_squared2d(real_point2d const * point, real_point2d const * line_point, vector2d const * line_vector);
+extern real real_sgn(real value);
+extern real real_pin(real value, real minimum, real maximum);
+extern real floor(real value);
+extern vector3d * set_real_vector3d(vector3d * v, real i, real j, real k);
+extern real_point3d * set_real_point3d(real_point3d * p, real x, real y, real z);
+extern void quaternion_normalize(real32_quaternion * q);
+extern bool valid_real_quaternion(real32_quaternion const * q);
+
+extern bool valid_real(real const & value);
+extern float half_to_real(unsigned short h);
+extern unsigned short real_to_half(float f);
+
+extern float tangent(float angle);
+extern vector3d * negate_vector3d(vector3d const * v, vector3d * result);
+extern vector3d * reflect_vector3d(vector3d const * v, vector3d const * n, vector3d * result);
+extern bool valid_real_vector3d(vector3d const * v);
+extern void matrix4x3_inverse(real_matrix4x3 const * matrix, real_matrix4x3 * inverse);
+extern vector3d * matrix4x3_transform_vector(real_matrix4x3 const * m, vector3d const * v, vector3d * result);
+extern plane3d * matrix4x3_transform_plane(real_matrix4x3 const * m, plane3d const * plane, plane3d * result);
+extern vector2d * set_real_vector2d(vector2d * v, real i, real j);
+extern short projection_from_vector3d(vector3d const * v);
+extern bool projection_sign_from_vector3d(vector3d const * v, short projection);
+extern real_point2d * project_point3d(real_point3d const * p3d, short projection, bool sign, real_point2d * p2d);
+extern bool vector_intersect_plane3d(real_point3d const * origin, vector3d const * direction, plane3d const * plane, float min_t, float max_t, float * t_out);
+extern bool valid_real_point2d(real_point2d const * p);
+
+
+extern real real_max(real a, real b);
 
 #endif // __REAL_MATH_H__
